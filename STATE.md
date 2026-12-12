@@ -6,7 +6,7 @@
 
 - [全体 #84](https://github.com/lisbun/lisjong-project/issues/84)・[Learning #74](https://github.com/lisbun/lisjong-project/issues/74)・[分担 #75](https://github.com/lisbun/lisjong-project/issues/75)。いずれかのAIでRiichiLab R1800を目指す。棚卸と旧loopの集約は終了。無人運用は凍結。
 - 初期Stableは placement-aware-speed-call と exact L2a M1+R1。Heuristic DevelopmentはRR、Learningは未指定。Overallは廃止。詳細は[既存Policy状態](https://github.com/lisbun/lisjong/blob/main/docs/policy-status.md)と各ownerの記録。稼働版は別管理。
-- [横断整合 #142](https://github.com/lisbun/lisjong-project/issues/142)で各PRの独立レビュー・main反映とPlay / Learningの#106適用可否を追跡する。全体の完了をMVPの開始条件にしない。
+- [横断整合 #142](https://github.com/lisbun/lisjong-project/issues/142)で6 repoの文書整合を反映済み。[Play](https://github.com/lisbun/lisjong-play/blob/main/AGENTS.md)は#106適用済み、Learningは保護整備と適用判断を保留。全体の完了をMVPの開始条件にしない。
 
 ## Next
 
