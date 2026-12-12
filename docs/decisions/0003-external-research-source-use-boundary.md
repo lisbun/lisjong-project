@@ -1,5 +1,7 @@
 # ADR 0003: External research source use boundary
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 利用の5境界と不明時HOLDを維持。旧Learning配置は復活しない。 以下は当時の記録。
+
 ## Status
 
 Accepted.

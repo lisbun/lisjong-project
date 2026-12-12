@@ -1,5 +1,7 @@
 # ADR 0009: Owner-scoped seed allocation and provenance
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 維持。実行populationごとのownerとledger、明示的な独立性・来歴照合を継承。 以下は当時の記録。
+
 - Status: Accepted
 - Date: 2026-09-22
 - Related: lisbun/lisjong-project#77, lisbun/lisjong-project#75, lisbun/lisjong-arena#346

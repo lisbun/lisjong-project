@@ -30,7 +30,7 @@ allocation / freshness          allocation / freshness
 - `lisjong-project` は executable ledger を所有しない。
 - population を生成・実行する owner repository が、そのpopulationの authoritative allocation record を所有する。
 - Arenaが実行・評価するpopulationは `lisjong-arena` が所有する。
-- lisjong自身が生成するtraining / self-play populationは、concrete producerが成立した時点から `lisjong` が所有する。
+- lisjongまたはlisjong-learningが自ら生成するtraining / self-play populationは、具体的producerが成立した時点から当該ownerが管理する。
 - repository間の非重複は、scientific protocolが要求する場合だけ explicit contract として検証する。
 - ownerの違いだけを理由に、同じ整数seedを常に衝突扱いしない。
 

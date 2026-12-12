@@ -1,5 +1,7 @@
 # ADR 0005: Overall Champion determination by AABB half-game
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 歴史的判断。Overall指定、継承・再確立義務は廃止。AABBの対称席・独立性・判定記録と固定契約は保存。 以下は当時の記録。
+
 ## Status
 
 Accepted.

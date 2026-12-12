@@ -1,5 +1,7 @@
 # 自律ループの準備と運用開始条件
 
+> **凍結・履歴** — [#97](https://github.com/lisbun/lisjong-project/issues/97)に集約し#97〜100は終了。以下の準備・質問・自動昇格・自動merge・起動条件は現行の作業指示や権限ではない。未達と再検討材料を当時のまま保存する。
+
 親: [#97](https://github.com/lisbun/lisjong-project/issues/97)。権限の正本は
 [ADR 0011](decisions/0011-autonomous-strength-loop.md)。本書は未決値を承認しない。
 実装済み・提案・実行証拠を分け、単発実験を無人loop完走と扱わない。

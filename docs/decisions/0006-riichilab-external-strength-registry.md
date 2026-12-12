@@ -1,5 +1,7 @@
 # ADR 0006: RiichiLab external strength registry
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 部分置換。Championの役割のみ終了。exact deployment・200戦・品質・carry-overを維持。 以下は当時の記録。
+
 ## Status
 
 Accepted.
