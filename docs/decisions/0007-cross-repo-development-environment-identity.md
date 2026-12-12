@@ -1,5 +1,7 @@
 # ADR 0007: Cross-repository development environment identity
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 維持。既存Python VCS pin・PEP 610照合は継続。新規接続への適用は方式決定時に判断。 以下は当時の記録。
+
 - Status: Accepted
 - Date: 2026-09-19
 - Parent issue: [lisjong-project #64](https://github.com/lisbun/lisjong-project/issues/64)

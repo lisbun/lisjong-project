@@ -1,5 +1,7 @@
 # ADR 0004: Champion family separation
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 制度を置換。Champion・必須family分類・Leader運用を終了。独立した改善追跡・来歴と過適合防止は維持。 以下は当時の記録。
+
 ## Status
 
 Accepted. Family classification amended on 2026-10-12 by [project #98](https://github.com/lisbun/lisjong-project/issues/98), superseding the previous parameter-origin-only definition. See [ADR 0011](0011-autonomous-strength-loop.md).

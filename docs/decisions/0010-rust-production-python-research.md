@@ -1,5 +1,7 @@
 # ADR 0010: Rust production core and Python research
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 部分置換。production全体のPython非依存化計画は終了。既存native必須、意味保存・配布・回帰検証を維持。 以下は当時の記録。
+
 - Status: Accepted（project #87、2026-10-03のユーザー承認済み方針を文書化）
 - Recorded: 2026-10-06
 - Related: [project #87](https://github.com/lisbun/lisjong-project/issues/87)

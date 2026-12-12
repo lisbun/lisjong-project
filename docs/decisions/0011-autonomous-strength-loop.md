@@ -1,5 +1,7 @@
 # ADR 0011: Autonomous strength loop decisions
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 歴史的判断。旧昇格・分類を失効、無人運用・自動merge権限は凍結。未決項目の回答・準備は現行作業でない。 以下は当時の記録。
+
 ## Status
 
 Partially decided — 2026-10-12。項目1〜3はユーザー承認済み、4〜6は未決。自動merge・S3自動起動・leader / Champion自動更新の運用は未解禁。

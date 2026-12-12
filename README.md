@@ -4,13 +4,13 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 ## 作業を再開する入口
 
-現在の作業と次actionは [STATE.md](STATE.md)、関連する待ち条件は [BLOCKING.md](BLOCKING.md)、人の対応が必要な項目は [HUMAN.md](HUMAN.md) を参照してください。[AGENTS.md](AGENTS.md) にkickoff / handoffの最小手順を定めます。これらは小さな入口で、Issue / PRの正本を置き換えません。
+[現在地](STATE.md)から対象のIssue / PRへ進み、必要に応じて[依存条件](BLOCKING.md)と[人の作業](HUMAN.md)を確認します。作業規則は[AGENTS.md](AGENTS.md)です。
 
 ## 目的
 
 `lisjong-project` は、lisjong ecosystem 全体の設計・repository責務・依存方向・長期ロードマップを管理する documentation / project coordination repository です。
 
-実装コードは原則として持ちません。`lisjong`、`lisjong-engine`、`lisjong-arena`、`lisjong-play` のいずれかを親repositoryとして扱うものでもありません。
+いずれかのAIでRiichiLab R1800を目指します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)・[Learning](https://github.com/lisbun/lisjong-project/issues/74)・[現行判断 ADR 0012](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を参照してください。
 
 ## 正本の分担
 
@@ -20,7 +20,7 @@ lisjong-project
     repository責務
     repository間依存方向
     long-term roadmap
-    cross-repository promotion boundary
+    cross-repository adoption boundary
 
 各実装repositoryのdocs/architecture.md
     そのrepository内部のarchitecture
@@ -39,30 +39,16 @@ GitHub上で確認できる現在進捗を本repositoryの恒久文書へ重複�
 
 | Repository | 主な責務 |
 | --- | --- |
-| [`lisjong`](https://github.com/lisbun/lisjong) | 麻雀AIを作るrepository。Policy / stable AI semantics、feature / action vocabulary、dataset / teacher / training、model artifact、Learned Policy / learned estimator |
+| `lisjong-project` | 横断設計と採用方針・重要判断。runtime依存には含めない |
+| [`lisjong`](https://github.com/lisbun/lisjong) | Heuristic、既存契約・計算部品、既存Learning資産 |
+| `lisjong-learning` | 新規Learningのデータ解釈・学習・推論・解析・説明 |
 | [`lisjong-engine`](https://github.com/lisbun/lisjong-engine) | 日本式リーチ麻雀のルール、状態遷移、合法手、game / match進行、first-party deterministic execution substrate |
 | [`lisjong-arena`](https://github.com/lisbun/lisjong-arena) | AIをconcrete environmentで実行・観測し、controlled conditionで比較・評価するrepository。raw/source record、population provenance、formal strength evaluation |
 | [`lisjong-play`](https://github.com/lisbun/lisjong-play) | first-party `lisjong-engine` を利用するHuman Play / presentation consumer。human input、action-selection UX、GUI / CLI、spectator / replay等 |
 
 ## Learning / Arenaの責務境界
 
-短く言うと次です。
-
-```text
-lisjong
-    = candidateを作る
-      feature / dataset / teacher / training / artifact / inference
-
-lisjong-arena
-    = candidateを動かして測る
-      execution / observation / population provenance / evaluation
-```
-
-Arenaが保持するreusable raw/source recordはplayer-safe observation、legal actions、selected action、provenanceを中心とし、feature tensorやtraining objective固有labelをcanonical sourceにしません。下流の`lisjong`が新しいfeature / dataset representationを再materializeできる境界を優先します。
-
-既存Arena-local Learning codeやartifactはhistorical / reference implementationとして残せます。ownership変更を理由にbulk migrationや遡及的なartifact改名を行いません。
-
-現在のArena AWS execution surfaceはconcrete workloadをhostできますが、training semantics / executable entry pointのcanonical ownerは`lisjong`です。hosting場所とsemantic ownershipを分離します。
+各AI ownerが特徴量・学習目的・推論とtraining entry pointを管理します。Arenaは両AIの実行・観測・評価を担当し、既存の学習資産や実行環境を再利用しても意味の所有先は変わりません。新規接続方式は未決です。
 
 `lisjong-play` はgame rulesやstate transitionを再実装せず、`lisjong-engine` のplayer-safe public boundaryをconsumerとして利用します。AI seatを含む場合も、既存ownerのPolicy / execution boundaryをreuseします。
 
@@ -105,29 +91,7 @@ seed allocation / freshness / cross-owner provenanceの横断contractは [Seed a
 
 ## Issue placement
 
-新しい機能や設計課題をどのrepositoryへ置くか迷った場合は、まず [Architecture](docs/architecture.md) の責務境界を基準に判断します。
-
-概略:
-
-```text
-mahjong rules / progression
-    -> lisjong-engine
-
-AI semantics / feature / dataset / teacher / training / Learned Policy
-    -> lisjong
-
-execution / observation / source record / population provenance
-Policy / game evaluation
-    -> lisjong-arena
-
-Human Play / presentation / spectator / replay
-    -> lisjong-play
-
-repository boundary / dependency / ownership rule
-    -> lisjong-project
-```
-
-既存Arena Learning implementationのhistorical maintenanceはArenaで扱えますが、新しいcanonical Learning capabilityは`lisjong`へ置きます。
+主たる意味契約のownerで扱います。新規Learningはlisjong-learning、既存資産は従来のownerに残し、実行・評価はArenaへ置きます。詳細は[責務と依存方向](docs/architecture.md#issue-placement-rules)を参照してください。
 
 repository境界そのものを変更する提案や、複数repositoryへまたがる設計判断は `lisjong-project` で扱います。個別repository内部の実装・設計・進捗は、それぞれのrepositoryで管理します。
 
@@ -146,9 +110,8 @@ repository境界そのものを変更する提案や、複数repositoryへまた
 - [ADR 0009: Owner-scoped seed allocation and provenance](docs/decisions/0009-owner-scoped-seed-allocation-provenance.md)
 
 - [ADR 0010: Rust production core and Python research](docs/decisions/0010-rust-production-python-research.md)
-- [ADR 0011: Autonomous strength loop decisions](docs/decisions/0011-autonomous-strength-loop.md)（部分確定・自動運用未解禁）
-
-自律ループの準備・役割・運用開始条件は [自律ループ準備](docs/autonomous-loop-readiness.md) を参照してください。
+- [ADR 0011: Autonomous strength loop decisions](docs/decisions/0011-autonomous-strength-loop.md)（凍結、[旧準備資料](docs/autonomous-loop-readiness.md)）
+- [ADR 0012: Independent AI Development and Evidence-Based Adoption](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)（現行。旧ADRの適用範囲を含む）
 
 Heuristic正式評価の切替条件は [engine移行方針](docs/engine-evaluation-transition.md) を参照してください。
 

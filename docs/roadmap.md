@@ -8,6 +8,8 @@
 
 個別Issueの実装順序、現在の進捗、完了状態は各repositoryのGitHub Issues / PRsを正本とします。本書にはIssue番号や完了checkboxを原則として持ちません。
 
+[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)に沿い、Heuristicと新規Learningを独立に改善します。強さと人の解析・学習を助ける能力を分けて評価します。以下の反復・curriculumは目的に応じた手段です。MVPの固定順序や無人loopの開始条件ではありません。
+
 ## Roadmap principles
 
 - 接続可能性と正しさを、AIの強さより先に確立する
@@ -34,19 +36,21 @@
 - Arena外の複数consumerや独立したproduction hosting要件が成立した時点で、共通runtime抽出を再検討する
 - Visualization / Analysisのためにproject-wide canonical event schemaを先行設計せず、具体的consumer requirementsから必要なadapter / normalization boundaryを抽出する
 - 学習Policyは既存のPolicy contract、execution、evaluation、analysis基盤を可能な限り再利用し、学習専用の別世界を作らない
-- 自動化は小さく決定的なloopから始め、actual bottleneckが確認された範囲だけremote execution、candidate search、self-play、LLM-assisted researchへ広げる
+- 承認済み範囲の決定的な小規模検証を再利用する。旧自律loopの準備・自動昇格は凍結する
 
-## 本番基盤の段階移行
+## 実装言語
 
-対局・判断はRustへ集約し、学習・分析はPythonを継続します。言語移行はrepository ownershipを変えず、計算coreとbinding、入力・Action、特徴量・評価、Policy、engine/runner接続の依存順に限定した工程へ分けます。移植と戦術変更を同時に評価せず、各段階で意味の一致と実行品質を確認します。
+全面Rust化計画は終了しました。既存native必須範囲は維持し、移植と戦術変更を分離します。新規LearningはRust-first / Python-allowedです。
 
 重複するPython計算backendは、仕様から定めた期待値・境界条件・性質検証とPython/Rust境界の契約テストへ検証を移してから段階的に廃止します。Rustの出力そのものを正解根拠にせず、対応wheelを整備し、Rust利用不能時は明示的に失敗させます。PythonのPolicy・学習・実験制御とbindingは、この重複計算廃止とは別の範囲です。
 
-## 強化仮説と基盤作業の配分
+## 既存戦術の変更仮説
+
+以下の頻度・収支による選別は、既存戦術の変更効果を検討するときに用います。MVPや独立した解析研究の一律gateにはしません。
 
 主実験は、改善する判断、損失が生じる仕組み、介入内容、変更頻度、期待効果、検証費用、停止条件を明示した1つの仮説から始めます。HeuristicとLearningは共通の棋力目標に接続し、直近の不通過を片方の研究全体の否定には使いません。
 
-不通過なら候補と証拠を再現用に残してその計画を終了し、新しい問いを別の設計へ分けます。診断は次の介入を選べる範囲に限定し、PR数・基盤完成・模倣一致・推定精度を棋力改善の代わりにしません。自律loopや言語移行は検証の手間・計算費用を減らす補助作業とし、具体的な依存がない強化実験を待たせません。
+不通過の証拠も残して当該計画を終了します。模倣一致や推定精度だけで棋力改善を認定せず、仮説・費用・次の判断に応じて配分を決めます。
 
 候補の実装後は、必要に応じて実際の判断変更頻度と実行品質をshadow等で先に確認します。頻度の閾値は資源配分のための事前基準であり、棋力改善・統計的検出力の保証ではありません。低頻度で止めた候補について、制約が変更を減らしたという診断だけから、その制約を緩める価値があるとは判断しません。攻撃損失と守備利益などの交換条件を別の仮説として明示し、新しい設計で検証します。
 
@@ -54,11 +58,11 @@
 
 ## 開発比較から正式評価へ
 
-個々の改修は安価な開発比較で選別し、別の開発seed・別相手構成で再確認してから、通過した改修をまとめた候補を正式評価します。正式結果は組合せ候補全体の強さを示し、個別改修の因果効果とは区別します。
+開発比較で選別し、統合する改修は別の開発seed・別相手で再確認します。棋力によるStable変更など重要な判断がある場合に独立正式評価を行い、統合候補全体の効果と個別改修の因果効果を区別します。
 
 Heuristicの正式半荘評価は、ルール差分・接続整合・校正を満たしたfirst-party engineの新protocolへ段階移行します。既存の正式証拠は当時のprotocolに保持し、移行で過去結果を再分類しません。標本数は狙う効果・分散・費用から事前固定し、固定半荘数を目的にしません。
 
-学習では全件検証済みsourceをidentity・hash・検証証跡付きで保持・再利用し、特徴量datasetはlisjong所有の派生物として再生成します。規模拡大は変換・学習・検証・保存を含む全工程の資源量を段階的に確認して進めます。費用の暫定配分・現在の着手順はGitHubのcontrollerを正本とします。
+学習では検証済みsourceをidentity・hash・検証証跡付きで保持し、該当AI ownerが派生datasetを再生成します。利用条件・承認範囲を守り、変換から保存までの資源を確認して段階的に拡大します。
 
 ## How to read this roadmap
 
@@ -288,9 +292,9 @@ Overall Policy strength
 
 将来shared representationやjoint learningを検討する場合も、separate estimator / oracle / classical baseline等でdecision valueを切り分けられる設計を優先します。
 
-### Small automatic loop first
+### 限定した自動化の設計例（旧自律loopは凍結）
 
-自動化は最も小さく、安価で、再現可能なloopから始めます。
+以下は再利用可能な設計の考え方です。実行・課金・自動運用の指示や権限ではありません。
 
 ```text
 candidate artifact / configuration
@@ -440,7 +444,7 @@ engine完成はAIの強さを条件としません。合法手生成、状態遷
 
 ## Policy Track — AI decision core
 
-`lisjong` では、観測可能な情報だけからActionを選ぶAI decision semanticsを所有します。
+各AI ownerが、観測可能な情報だけからActionを選ぶ意味契約を所有します。
 
 長期的には次の複数軸を統合します。
 
@@ -533,14 +537,14 @@ raw execution dataとAI意味付けを分離します。privileged offline / gro
 
 ## Learning / Arena Evaluation Track
 
-Learning capabilityは`lisjong`で段階的に構築し、Arenaはsource executionとstrength evaluationを担います。
+新規Learningは `lisjong-learning`、既存Learningは元のownerが管理し、Arenaはsource生成と棋力評価を担います。
 
 ```text
 Arena execution / observation
         ↓
 versioned player-safe source record
         ↓
-lisjong Learning
+AI owner
     feature / dataset / teacher
     training / artifact / inference
         ↓
@@ -557,7 +561,7 @@ Arena Evaluation layerはPolicy / game performanceを再現可能な条件で比
 
 ### Development evidence
 
-state / decision / round-levelのcheap evidenceは、rapid feedback、regression detection、failure diagnosis、candidate filteringに利用します。Learning objective固有metricの意味とthresholdは`lisjong`、Arena-executed populationのseed / rotation / provenanceはArenaが所有します。
+局面・判断・局単位の証拠は診断・候補選別に使います。学習指標の定義は該当AI、実行populationの来歴は実行ownerの責務です。
 
 ### Hanchan / external evidence
 
@@ -612,27 +616,9 @@ Visualization / Analysisはread-orientedなconsumerとして位置付けます�
 
 ## Learning Policy
 
-Policy familyとしてのLearningは、主たる行動選択を学習した行動・行動価値・rankingモデルが担うものを指します。NNに限定せず回帰・決定木等を含みます。手書き規則の閾値探索はHeuristic、学習推定器を手書き規則へ供給する構成は「Heuristic＋学習推定器」とします（[ADR 0004](decisions/0004-champion-family-separation.md)）。自律探索は両familyを支える仕組みで、閾値探索の成立を蒸留・Learned Policyの成立とは扱いません。
+[Learning方針](https://github.com/lisbun/lisjong-project/issues/74)では利用条件を確認したRiichiLab公開牌譜を主なデータ源とし、通常打牌BCを第一候補にします。少量データ、学習、保存・再読込、合法候補のスコア、規則による未学習行動の補完、半荘完走と解析を一貫して試す設計です。モデル・取得規模・接続方式は未決です。
 
-Learning Policyは`lisjong`のcanonical AI capabilityとして、再現可能なPolicy comparisonと安全なPolicy-visible input boundaryの上に段階的に構築します。
-
-最初のvertical sliceはconcreteなoffense-foundation use caseから必要なものだけを実装します。
-
-```text
-player-safe source
-    ↓
-lisjong-owned feature / dataset semantics
-    ↓
-teacher / label
-    ↓
-training
-    ↓
-immutable model artifact
-    ↓
-LearnedPolicy
-    ↓
-Arena strength evaluation
-```
+確定計算、参考予測、実際に選択に使った評価を分け、模倣スコアを確率や収支と混同しません。Hybridも選べます。固定親と学習の寄与を区別し、技術的な純粋性や既存L2aの延長を要求しません。
 
 `lisjong` coreはML framework非依存を維持し、training / learned inferenceはoptional dependency + lazy importとします。weights / checkpointはrepository外artifactとし、load時はidentity不整合をfail closedします。
 
@@ -642,11 +628,9 @@ teacher agreementやtraining lossだけをstrength claimにせず、intrinsic ca
 
 学習アルゴリズム、model形式、self-play方式、長期compute hostingをproject-wideに先固定しません。concrete consumerと実測上の必要性から順に決めます。
 
-### 結果に基づく行動価値学習
+### 行動価値学習を選ぶ場合の設計例
 
-手書きの狭い条件を個別に調整する作業に加え、公開情報から行動の価値を学び、
-独立したデータで判断改善を確認する経路を重視します。初期段階は小さなモデルと限定した判断種別で成立条件を確かめます。
-これは教師なし学習ではなく、シミュレーション結果を目標値にする学習や方策改善です。
+シミュレーション結果を目標にする場合は、小さなモデルと限定した判断種別から成立性を検討できます。
 online RL、TD学習、大規模NNの採用は、具体的な必要性と費用の確認後に決めます。
 
 価値の意味には比較行動だけでなく、その後の継続方策、相手、終端、報酬を含めます。

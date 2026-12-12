@@ -171,13 +171,13 @@ JSONの `reference_rating_observations` に保持する。deployment recordで�
 
 ## R1800の200戦と品質の記録規則
 
-[project #84](https://github.com/lisbun/lisjong-project/issues/84)の運用条件を適用する。
+[project #84](https://github.com/lisbun/lisjong-project/issues/84)の運用条件を適用する。過去のChampion表記は当時の記録。稼働版はStable・Developmentと別に承認し、profile名で代用せず実pin・設定・Policyと棋譜公開条件を確認する。[Arena #571](https://github.com/lisbun/lisjong-arena/issues/571)の複数bot・複数runの401件を合算して達成判定に使わない。
 
 - デプロイ境界より後にレート更新されたranked対局をbotごとに数える。2botの合算は禁止。
 - 各対局の値は更新後の表示レート。200戦目と101〜200戦の平均を記録し、両方1800以上をレート条件とする。ピーク値では代用しない。
 - source revision / checkpoint / behavior configuration変更時は別deploymentとして数え直す。旧版と新版の200戦をつながない。
 - サーバーで計上された対局は品質問題があっても除外せず、CLEAN / DEGRADED / CONTAMINATEDと必要証拠を別記する。品質の不足はunknownのまま保持する。
-- DEGRADEDを達成根拠に使う場合の追加証拠は#84の条件に従う。CONTAMINATEDや証拠不足をCLEANへ読み替えない。
+- DEGRADEDは対局数・各対局後の表示レート・版の一貫性・既定動作への置換ゼロを必要な記録か独立記録で確認できる場合のみ可。不足は保留、置換ありは対策後に数え直す。CONTAMINATEDは不可。
 - defaulted / stale / unanswered / disconnect / failedに加え、invalid action / chombo / timeout / readbackの根拠をrunごとに残す。
 
 ## Carry-over and inactivity

@@ -1,5 +1,7 @@
 # ADR 0001: Repository boundaries
 
+> **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 部分置換。基本分離を維持し、外部実行は0002、AI配置は0012に従う。 以下は当時の記録。
+
 - Status: Accepted, partially superseded by [ADR 0002](0002-external-execution-observation-ownership.md)
 - Date: 2026-08-16
 - Amended: 2026-08-16 — comparison repositoryの正式名称を `lisjong-arena` とし、初期実行経路を確定
