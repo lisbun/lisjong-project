@@ -32,7 +32,7 @@ Projectが全体の採用方針と重要判断を持ち、詳細は該当AI owne
 
 ## 運用と旧判断
 
-[#87](https://github.com/lisbun/lisjong-project/issues/87)の全面移行計画は終了。[#97](https://github.com/lisbun/lisjong-project/issues/97)へ集約した自律loopを再開しない。実験・学習・実戦・取得・課金・採用・設定は[承認境界](../../AGENTS.md)に従う。#106の対象拡張はPlay・Learningごとの保護成立まで保留。以下の置換は旧結果、seed、失敗、identity、凍結済み契約を遡及変更しない。
+[#87](https://github.com/lisbun/lisjong-project/issues/87)の全面移行計画は終了。[#97](https://github.com/lisbun/lisjong-project/issues/97)へ集約した自律loopを再開しない。実験・学習・実戦・取得・課金・採用・設定は[承認境界](../../AGENTS.md)に従う。[#142](https://github.com/lisbun/lisjong-project/issues/142)でPlay・Learningそれぞれの保護成立を確認し、通常開発の#106を両repoにも適用した。以下の置換は旧結果、seed、失敗、identity、凍結済み契約を遡及変更しない。
 
 | ADR | 現行の適用範囲 |
 | --- | --- |
