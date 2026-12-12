@@ -6,4 +6,4 @@
 
 ## [#142](https://github.com/lisbun/lisjong-project/issues/142) の保護整備
 
-Playの必須CI設定、Learningの非公開を保ったmain保護・必要CI・秘密情報と禁止artifact対策の整備には個別判断が必要。設定・権限・契約プラン・公開範囲は変更しない。未成立なら両repoの#106は保留し、対象PRのmerge / closeは個別承認に限る。
+Learningの非公開を保ったmain保護・必要CI・秘密情報と禁止artifact対策の整備には個別判断が必要。設定・権限・契約プラン・公開範囲は変更しない。Learningの#106は保留し、有効化まではmerge / closeに個別承認が必要。
