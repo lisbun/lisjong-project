@@ -1,8 +1,8 @@
 # Mahjong AI Capability Taxonomy v0.1
 
-**四人リーチ麻雀の判断能力を、改善案と検証に結びつけるための設計案**
+**四人リーチ麻雀の判断能力を、改善案と検証に結びつけるための暫定共通語彙・設計参考**
 
-2026-12-14 JST（2026-12-15 JST 戦略例追記） · [Project #149](https://github.com/lisbun/lisjong-project/issues/149) · 未採用、初版独立レビュー済み・追記差分レビュー待ち
+2026-12-14 JST（2026-12-15 JST 戦略例追記） · [Project #149](https://github.com/lisbun/lisjong-project/issues/149) · 2026-12-15 JST 採用（任意の診断語彙・設計参考。独立レビュー済み）
 
 一つの打牌には複数の意味がある。例えば中張牌を残す打牌は、断么九への距離を縮め、両面変化を増やし、同時に安全牌を手放すこともある。牌譜だけで「断么九狙い」と決めると、この交換条件を失う。
 
@@ -104,4 +104,4 @@ flowchart TD
 1. 既存Issueの問いに主能力を一つ、交換条件に関わる能力を少数だけ対応付ける。[記入例](benchmarks.md)の形式で、観測可能な差と、まだ必要な証拠を明記する。
 2. 実装と結果は各ownerのIssue・PR、横断境界は[Architecture](../architecture.md)、長期方針は[Roadmap](../roadmap.md)と[ADR 0012](../decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を正本とする。ここでの対応表は調査時点の資料。
 3. 同じ判断・同じ測定で条件だけ違う場合は条件を追加する。誤りを切り分ける別の比較が要る場合に項目を分ける。IDを別の意味に使い回さず、分割・統合時は旧IDと移行先を残す。更新は根拠、変わる判断、未検証事項を添えてPRで扱う。
-4. v0.1の採否は[Project #149](https://github.com/lisbun/lisjong-project/issues/149)で管理する。提案だけで実験、実装、データ利用、採用、方針変更を開始しない。
+4. v0.1の採用記録は[Project #149](https://github.com/lisbun/lisjong-project/issues/149)を参照。能力IDの利用は任意。対応表と投資案は調査時点の資料であり、個別の実装・実験・データ利用・方針変更・Policy採用を承認するものではない。
