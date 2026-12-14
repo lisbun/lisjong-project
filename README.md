@@ -85,7 +85,7 @@ output may be retained
 
 詳細な責務境界と依存方向は [Architecture](docs/architecture.md) を参照してください。
 長期的な能力ロードマップは [Roadmap](docs/roadmap.md) を参照してください。
-麻雀の判断能力とその測定については [Mahjong AI Capability Taxonomy v0.1（検討案）](docs/mahjong-ai-capabilities/README.md) を参照してください。
+麻雀の判断能力とその測定については [Mahjong AI Capability Taxonomy v0.1（任意の設計参考）](docs/mahjong-ai-capabilities/README.md) を参照してください。
 RiichiLabのexternal live strength recordは [RiichiLab external strength registry](docs/riichilab-strength-registry.md) を参照してください。
 麻雀評価のsample size・uncertainty・cluster bootstrap・探索/検証の横断原則は [Mahjong evaluation statistics](docs/mahjong-evaluation-statistics.md) を参照してください。
 外部麻雀AIの技術調査: [Miai — 学習・報酬設計・判断評価](docs/research/miai.md)（参考資料、採用判断ではない）。
