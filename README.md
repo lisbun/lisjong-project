@@ -116,6 +116,7 @@ repository境界そのものを変更する提案や、複数repositoryへまた
 - [ADR 0012: Independent AI Development and Evidence-Based Adoption](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)（現行。旧ADRの適用範囲を含む）
 
 Heuristic正式評価の切替条件は [engine移行方針](docs/engine-evaluation-transition.md) を参照してください。
+全体戦略 #84 の旧本文は [保存文書](docs/history/issue-84-until-2026-12-22.md) にあります（履歴。現行の方針は#84の本文）。
 
 ADRはhistorical decision recordです。現在のtarget architectureは [Architecture](docs/architecture.md) を正本とします。
 
