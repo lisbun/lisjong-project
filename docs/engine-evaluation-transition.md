@@ -1,12 +1,12 @@
 # Heuristic正式評価のengine移行方針
 
-方針・残作業の正本: [project #83](https://github.com/lisbun/lisjong-project/issues/83)。本書は移行の境界を定める。Arenaのprotocol承認・実装・校正の完了を意味しない。
+移行の境界と、正式評価を始めるときの条件の正本。いつ正式評価が必要かは[全体戦略 #84](https://github.com/lisbun/lisjong-project/issues/84)の4章と[ADR 0012](decisions/0012-independent-ai-development-and-evidence-based-adoption.md)に従う。検討の経緯は[project #83](https://github.com/lisbun/lisjong-project/issues/83)に残す。本書は、正式評価の実行やArenaのprotocol変更を承認しない。
 
-Arena側の仕様は[Arena PR #471](https://github.com/lisbun/lisjong-arena/pull/471)で[仕様文書](https://github.com/lisbun/lisjong-arena/blob/main/docs/heuristic-candidate-engine-aabb-half.md)として固定された（2026-10-09、文書のみ）。protocol ID、block構成、主指標、RuleSet値、fixture表、record仕様の正本はその文書である。fixture・record・protocol実装と限定校正の現在地は#83を参照する。これらの完了だけで、候補固有の標本数・環境・実行計画まで確定したとは扱わず、正式評価の開始は別判断とする。
+Arena側の仕様は[Arena PR #471](https://github.com/lisbun/lisjong-arena/pull/471)で[仕様文書](https://github.com/lisbun/lisjong-arena/blob/main/docs/heuristic-candidate-engine-aabb-half.md)として固定された（2026-10-09、文書のみ）。protocol ID、block構成、主指標、RuleSet値、fixture表、record仕様の正本はその文書である。fixture・record・protocol実装と限定校正の記録は「準備と校正の記録」にまとめた。これらの完了だけで、候補固有の標本数・環境・実行計画まで確定したとは扱わず、正式評価の開始は別判断とする。
 
 ## 範囲と切替条件
 
-[#83](https://github.com/lisbun/lisjong-project/issues/83)は具体的な正式event待ち（DEFERRED）。棋力に基づくStable変更などの判断にはengine版を基本とする。開発比較やMVP、挙動不変の保守に一律の正式評価を課さない。既存証拠の適用範囲を確認し、不足分のみ補う。
+**現在、予定している正式評価はない。** 候補と目的が決まったら、Arenaにそのeventの実行票Issueを作り、下の条件を解消してから実行の承認を得る。それまで事前の準備や定期的な互換性確認は求めない。棋力に基づくStable変更などの判断にはengine版を基本とする。開発比較やMVP、挙動不変の保守に一律の正式評価を課さない。既存証拠の適用範囲を確認し、不足分のみ補う。
 
 切替前にArenaで以下を満たす。満たさない場合は正式評価を開始せず、旧protocolへの無言のfallbackはしない。
 
@@ -18,11 +18,46 @@ Arena側の仕様は[Arena PR #471](https://github.com/lisbun/lisjong-arena/pull
 
 Kの算術下限だけで正規近似を認めない。K・精度、P3・親子の実環境とnative provenance、局記録、独立verify、実行承認と正規seed予約をeventごとに確認する。既存v1の判定法を維持し、事後の追加seed・非劣性への切替をしない。
 
+## eventごとに解消する条件
+
+記号（J / N / P）は[Arena #472](https://github.com/lisbun/lisjong-arena/issues/472)と既存の記録に合わせた。暫定値を全event共通の定数にしない。
+
+| 条件 | 扱い |
+| --- | --- |
+| J1 / N9: 標本数と精度 | 重要な効果量、独立block差の分散、検出力、費用、正規近似の妥当性を事前に確認する |
+| J2: timeoutと停止 | 採用する環境と候補の校正から決める。他の実験の上限を流用しない |
+| J3 / J5: backend | Rust必須版では[Arena #531](https://github.com/lisbun/lisjong-arena/issues/531)のgateを使う。旧revisionの再実行には旧契約を守る |
+| J4: 対C0と対Stable | 両方の実施義務は廃止。目的に合う相手を事前に固定する |
+| J6 / N7: 歴史的C0 | 対C0比較をするときだけ解消する |
+| P3とversion gate | revision、wheel、実行環境、親子process、native provenanceの一致と、候補固有の行動・記録・情報境界を確認する |
+| 校正と資源 | 既存の校正は、対象と適用範囲が一致する場合だけ再利用する。不足分は承認を得た限定校正で補う |
+| 実行計画と承認 | 候補、相手、protocol、主指標、標本数、採否、停止、資源上限、独立verify、担当、費用を固定し、ユーザーの実行承認と正規のseed予約を得る |
+
+- v1が受け付けるのは、同一lisjong revisionの登録Heuristicで、学習artifactのないものに限る。新しいLearningやHybridには、対応または別protocolの判断が要る。guardは外さない。
+- 必要な検出力が予算内で得られない場合は、正式評価を見送り、開発比較や候補の改善を検討する。結果の後で閾値を緩めない。
+- 旧RiichiEnv側の未確認項目N10は、新旧の比較を説明するときだけ確認する。
+
+## 準備と校正の記録
+
+完了した準備を一律にやり直さない。証拠と対象eventの差分を確認し、不足だけを補う。
+
+| 記録 | 結果と適用範囲 |
+| --- | --- |
+| [Arena #472](https://github.com/lisbun/lisjong-arena/issues/472) | N1〜N6とN8は記録の範囲で解消。槓と九種九牌は候補の提示と変換までで、適用は候補ごとに確認する。N7とN9は未解決 |
+| [Arena #513](https://github.com/lisbun/lisjong-arena/issues/513) / [#514](https://github.com/lisbun/lisjong-arena/issues/514) | 局record、protocol、lock、6配置の実行、result、verifyを実装済み。正式eventを完走した証拠ではない |
+| [Arena #517](https://github.com/lisbun/lisjong-arena/issues/517) | 1向聴守備候補の限定校正（32 block、WSL、1 worker）。SD 19.45（bootstrap上限23.60）、1 ptの差に必要な標本は2,971〜4,371 block、8.8〜12.9日の見積もり |
+| [Arena #531](https://github.com/lisbun/lisjong-arena/issues/531) | Rust-only gateを採用。証拠は記録されたrevision、wheel、WSL環境に限る |
+| [Arena #591](https://github.com/lisbun/lisjong-arena/issues/591#issuecomment-6898904723) | RRの開発比較、500 block。+0.854 pt、95%区間 [−0.645, +2.352]、INCONCLUSIVE-DEVELOPMENT |
+| [Arena #645](https://github.com/lisbun/lisjong-arena/issues/645#issuecomment-7827368487) | RR＋lisjong #402の開発評価、24 block。SD 10.015、1 ptの差に必要な参考規模は約787 block、約86 CPU時間 |
+| [Arena #625](https://github.com/lisbun/lisjong-arena/issues/625) | 分散削減は中止（NOT-RUN）。正式評価の前提にしない。未解決の監視経路を、別eventの合格とも扱わない |
+
+開発評価のSDと費用は、候補、構成、環境が違えば変わる。別のeventにそのまま使わず、開発の結果を正式評価の根拠にしない。
+
 ## Stableと過去証拠
 
 初期Stableの採用は当時のRiichiEnv上の根拠を維持する。同名mainと採用版の同一性は差分・固定入力等で検証し、説明できなければ比較対象を再定義し主張を限定する。
 
-J4の対Stable・対C0両方の実施義務は廃止。J6 / N7は長期比較を行う場合のみ解消する。歴史的C0（2a9debe）は現行bridgeで実行できない。必要なら互換baselineを別identityで決める。両目的の標本・旧Dを混合しない。Overall指定は終了し、旧AABBの固定契約は保存する。
+歴史的C0（2a9debe）は現行bridgeで実行できない。必要なら互換baselineを別identityで決める。対Stableと対C0の標本や、旧protocolのDを混ぜない。Overall指定は終了し、旧AABBの固定契約は保存する。
 
 ## 局単位記録と統計
 
