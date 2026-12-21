@@ -10,7 +10,7 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 `lisjong-project` は、lisjong ecosystem 全体の設計・repository責務・依存方向・長期ロードマップを管理する documentation / project coordination repository です。
 
-いずれかのAIでRiichiLab R1800を目指します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)・[Learning](https://github.com/lisbun/lisjong-project/issues/74)・[現行判断 ADR 0012](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を参照してください。
+いずれかのAIの棋力を高め、RiichiLabのDaily Ratingを主指標として測ります。次の数値目標は、現行版の基準値を確認してから決めます（[#151](https://github.com/lisbun/lisjong-project/issues/151)）。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)・[Learning](https://github.com/lisbun/lisjong-project/issues/74)・[現行判断 ADR 0012](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を参照してください。
 
 ## 正本の分担
 
@@ -88,7 +88,7 @@ output may be retained
 麻雀の判断能力とその測定については [Mahjong AI Capability Taxonomy v0.1（任意の設計参考）](docs/mahjong-ai-capabilities/README.md) を参照してください。
 RiichiLabのexternal live strength recordは [RiichiLab external strength registry](docs/riichilab-strength-registry.md) を参照してください。
 麻雀評価のsample size・uncertainty・cluster bootstrap・探索/検証の横断原則は [Mahjong evaluation statistics](docs/mahjong-evaluation-statistics.md) を参照してください。
-外部麻雀AIの技術調査: [Miai — 学習・報酬設計・判断評価](docs/research/miai.md)（参考資料、採用判断ではない）。
+外部麻雀AIの技術調査: [Miai — 学習・評価・公開資産・ライセンス](docs/research/miai.md)（参考資料、採用判断ではない）。
 seed allocation / freshness / cross-owner provenanceの横断contractは [Seed allocation / provenance contract](docs/seed-allocation-provenance.md) を参照してください。
 
 ## Issue placement
