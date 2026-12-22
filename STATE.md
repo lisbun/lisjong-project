@@ -1,6 +1,6 @@
 # 現在の作業索引
 
-2026-12-22 JST。進捗は対象Issue / PRの現行判断を確認する。
+2026-12-23 JST。進捗は対象Issue / PRの現行判断を確認する。
 
 ## Now
 
@@ -9,12 +9,13 @@
 - 初期Stableは placement-aware-speed-call と exact L2a M1+R1。Heuristic DevelopmentはRR、Learningは未指定。詳細は[Policy状態](https://github.com/lisbun/lisjong/blob/main/docs/policy-status.md)。稼働版は別管理。
 - HandBelief（[#152](https://github.com/lisbun/lisjong-project/issues/152)）は、HB0の[Arena #647](https://github.com/lisbun/lisjong-arena/issues/647)が合成検証の段階。実データの実行はHOLD。
 - 一人麻雀のS3（[Learning #29](https://github.com/lisbun/lisjong-learning/issues/29)）は完了。M2は研究候補で、HS超えは未確認。
+- #155のT0（既存経路の費用と教師の棚卸）は[計測完了](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7963387037)。牌譜の復元の高速化は見送り（暫定）。教師4体・140卓で件数の一次選別を通ったのは、打牌・チー・ポン。精度や棋力の確認ではない。
 
 ## Next
 
 1. Arena #647の合成rehearsal。続けて実行票v2、独立レビュー、実データ実行の承認へ進む。
 2. Arena #641の基準値を、2027-01-12 09:05 JSTの日次更新で取得する。その後、#151で目標を決める。
-3. #155のT0（既存経路の費用と教師の棚卸）の計画。実行は未承認。
+3. #155のT1（公開強豪botに直接教わる学習と、現行Stableとの比較）。[教師の範囲を広げるユーザー判断](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7964383402)を反映した[計画案v2](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7964383761)の独立レビューへ進む。実装、第三者の重みと実行物の取得・実行、依存追加、学習、対局は未承認。
 
 保留中: [lisjong #403](https://github.com/lisbun/lisjong/issues/403)の対局評価、[#387](https://github.com/lisbun/lisjong/issues/387)、[#285](https://github.com/lisbun/lisjong/issues/285)の独立formal test、[#286](https://github.com/lisbun/lisjong/issues/286)。それぞれ凍結条件を維持し、個別に判断する。正式半荘の予定はない（[開始条件](docs/engine-evaluation-transition.md)）。
 
