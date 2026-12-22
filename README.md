@@ -89,6 +89,8 @@ output may be retained
 RiichiLabのexternal live strength recordは [RiichiLab external strength registry](docs/riichilab-strength-registry.md) を参照してください。
 麻雀評価のsample size・uncertainty・cluster bootstrap・探索/検証の横断原則は [Mahjong evaluation statistics](docs/mahjong-evaluation-statistics.md) を参照してください。
 外部麻雀AIの技術調査: [Miai — 学習・評価・公開資産・ライセンス](docs/research/miai.md)（参考資料、採用判断ではない）。
+
+外部記事の記録: [はじけない源内 — 平時打牌の差し替え比較](docs/research/hajikenine-early-discard.md)（無料公開部分のみ確認、参考資料）。
 seed allocation / freshness / cross-owner provenanceの横断contractは [Seed allocation / provenance contract](docs/seed-allocation-provenance.md) を参照してください。
 
 ## Issue placement
