@@ -15,7 +15,7 @@
 
 1. Arena #647の合成rehearsal。続けて実行票v2、独立レビュー、実データ実行の承認へ進む。
 2. Arena #641の基準値を、2027-01-12 09:05 JSTの日次更新で取得する。その後、#151で目標を決める。
-3. #155のT1（公開強豪botに直接教わる学習と、現行Stableとの比較）。[教師の範囲を広げるユーザー判断](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7964383402)を反映した[計画案v2](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7964383761)の独立レビューへ進む。実装、第三者の重みと実行物の取得・実行、依存追加、学習、対局は未承認。
+3. #155のT1（公開強豪botに直接教わる学習と、現行Stableとの比較）。計画は[v3](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7965132332)と[v3.1](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7965360141)で、[採用と承認①の範囲](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-7965618900)を記録済み。[Arena #654](https://github.com/lisbun/lisjong-arena/issues/654)で、教師候補 Miai B との対局の接続・隔離・記録（[PR #655](https://github.com/lisbun/lisjong-arena/pull/655)）、続けて計画・予算・判定を、合成データと偽botだけで実装する。その後、利用条件の全文確認と承認②へ進む。第三者の重みと実行物の取得・実行、seed予約、対局、依存追加、学習は未承認。
 
 純粋Heuristicの追加強化は原則終了。Learning・Hybridに集中する。[lisjong #285](https://github.com/lisbun/lisjong/issues/285)はHB0後に再検討。門前非リーチは[#152](https://github.com/lisbun/lisjong-project/issues/152)に集約し保留。正式半荘の予定はない（[開始条件](docs/engine-evaluation-transition.md)）。
 
