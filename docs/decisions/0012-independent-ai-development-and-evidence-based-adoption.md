@@ -4,6 +4,8 @@
 
 Accepted（2026-12-12 JST）。[全体戦略 #84](https://github.com/lisbun/lisjong-project/issues/84)・[Learning #74](https://github.com/lisbun/lisjong-project/issues/74)・[分担 #75](https://github.com/lisbun/lisjong-project/issues/75)のユーザー決定を記録する。[#142](https://github.com/lisbun/lisjong-project/issues/142)の実装・保護整備の完了や個別実行の許可を意味しない。
 
+> 2026-12-23 追記：[投資方針の変更](https://github.com/lisbun/lisjong-project/issues/84#issuecomment-7964772667)により、純粋Heuristicの積極的な単体強化を原則終了し、Learning・Hybridに集中する。所有・依存方向、採用版、証拠の扱いを維持する。以下は採用時の記録。
+
 ## 決定の理由
 
 いずれかのAIでRiichiLab R1800を目指す。局面解析と判断説明にも独立した価値がある。毎回の昇格比較、厳密な分類や一括移管に先立って、実際に使える候補を改善する。重要な判断では、問う効果に対応する独立した証拠を要求する。

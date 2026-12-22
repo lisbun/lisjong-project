@@ -21,7 +21,7 @@ historicalなrepository boundary decisionは `docs/decisions/` のADRへ残し�
 
 ### `lisjong`
 
-Heuristicの判断・探索と既存AI契約、共通計算、既存Learning資産を所有します。以下はこの範囲の例です。
+Heuristicの判断・探索と既存AI契約、共通計算、既存Learning資産を所有します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)に従い、単体強化は原則終了し、保守と具体的なHybrid・解析用途に必要な部品開発を担います。以下はこの範囲の例です。
 
 主な責務:
 
