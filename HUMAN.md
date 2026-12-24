@@ -1,9 +1,14 @@
 # ユーザーの確認・判断を要する事項
 
-## [Arena #641](https://github.com/lisbun/lisjong-arena/issues/641) のDaily Rating基準値
+## 次の数値目標の決め方（[#151](https://github.com/lisbun/lisjong-project/issues/151)）
 
-2027-01-12 09:05 JSTの日次更新の後、翌日の更新までに、公式leaderboardで両Botの値を確認して共有する。必要なのは Daily Rating、95%区間、rank range、窓内のGames、表示日時。翌日には、baselineの窓内が掲載条件の1,000戦を下回る見込み。取得できなければ、追加runを行うかの判断が要る。値が揃うまで[#151](https://github.com/lisbun/lisjong-project/issues/151)の目標は決めない。
+現行2 Botの公式のDaily Ratingは、未取得のまま計測を終えた（[Arena #641](https://github.com/lisbun/lisjong-arena/issues/641)）。順位表の掲載条件が、2026-12-22付の表示から「直近30日にbotだけの卓で2,000半荘以上」に変わり、1,216半荘と1,272半荘では、追加対局をしない限り掲載されない。次のどちらにするかの判断が要る。
 
-## 12月分のAWS請求（Arena #641で管理）
+- [非公式の推定](https://github.com/lisbun/lisjong-project/issues/151#issuecomment-8037417053)を目安に、目標を決める。
+- 公式値を取り直してから決める。1体あたり30日以内に2,000半荘以上の対局が必要で、実行と費用は個別に承認する。
+
+決まるまで、数値目標は未設定のままにする。開発は進められる。
+
+## 12月分のAWS請求（[#84](https://github.com/lisbun/lisjong-project/issues/84)で管理）
 
 12月の稼働分をCost Explorer等で照合し、金額を記録する。認証情報は共有しない。請求・残額が不明な間は、新規の課金を開始しない。無課金の作業は進められる。
