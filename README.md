@@ -4,7 +4,7 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 ## 中心となる取り組み
 
-[打牌研究室（仮称）の開発・外部公開ロードマップ](docs/study-roadmap.md)を中心に、麻雀の局面を解析し、牌譜上で根拠を確かめ、自分の判断を改善できる環境を育てます。対局AIの強さと人の学習への効果は別々に評価します。
+[打牌研究室（仮称）の開発・外部公開ロードマップ](docs/study-roadmap.md)を中心に、麻雀の局面を解析し、牌譜上で根拠を確かめ、自分の判断を改善できる環境を育てます。対局AIの強さと人の学習への効果は別々に評価します（[決定と範囲 ADR 0013](docs/decisions/0013-study-centered-goal-and-ownership.md)）。
 
 ## 作業を再開する入口
 
@@ -121,6 +121,7 @@ repository境界そのものを変更する提案や、複数repositoryへまた
 - [ADR 0010: Rust production core and Python research](docs/decisions/0010-rust-production-python-research.md)
 - [ADR 0011: Autonomous strength loop decisions](docs/decisions/0011-autonomous-strength-loop.md)（凍結、[旧準備資料](docs/autonomous-loop-readiness.md)）
 - [ADR 0012: Independent AI Development and Evidence-Based Adoption](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)（現行。旧ADRの適用範囲を含む）
+- [ADR 0013: Study-Centered Goal and Repository Ownership](docs/decisions/0013-study-centered-goal-and-ownership.md)（現行。中心目標とStudy・Playの責務）
 
 Heuristic正式評価の切替条件は [engine移行方針](docs/engine-evaluation-transition.md) を参照してください。
 Issueの旧本文の保存文書: [全体戦略 #84](docs/history/issue-84-until-2026-12-22.md)、[Learningの方針 #74](docs/history/issue-74-until-2026-12-22.md)（履歴。現行の方針は各Issueの本文）。
