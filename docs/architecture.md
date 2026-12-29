@@ -21,7 +21,7 @@ historicalなrepository boundary decisionは `docs/decisions/` のADRへ残し�
 
 ### `lisjong`
 
-Heuristicの判断・探索と既存AI契約、共通計算、既存Learning資産を所有します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)に従い、単体強化は原則終了し、保守と具体的なHybrid・解析用途に必要な部品開発を担います。以下はこの範囲の例です。
+局面解析の共通基盤として、判断時点の構造・受入・安全根拠を候補ごとに提供することを主な開発目標とします。Heuristicの判断・探索と既存AI契約、共通計算、既存Learning資産を所有します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)に従い、単体強化は原則終了し、保守と具体的なHybrid・解析用途に必要な部品開発を担います。以下はこの範囲の例です。
 
 主な責務:
 
@@ -144,9 +144,20 @@ new canonical Learning capability
 
 現在すでに成立しているArena AWS execution surfaceは、#331 / #332等のconcrete workloadをhostできます。ただし、all training / all rollout hostingをArenaの恒久責務にはしません。
 
+### `lisjong-study`
+
+本人が対局後に牌譜を選び、振り返りから復習まで進める学習アプリケーションです。[打牌研究室の公開計画](study-roadmap.md)で利用体験と到達条件を定めます。
+
+- Studyは半荘内の判断の抽出・解析依頼・比較、教材としての採否、スキル分類、問題・解説、復習と成長の記録を所有します。Playの再生・描画を利用し、PlayがStudyや個人の履歴に依存しない方向を保ちます。
+- 一判断ごとの独立した解析結果、Policyの選択、実際に使った中間値を区別します。後から計算した受入差をモデルの内部理由とは断定しません。新規Learningの意味と推論はLearning側に残します。
+- まず版付きの記録を介して連携します。席・判断段階・イベント・ルール・公開状態を照合し、対象が合わない解析は結合しません。全卓の原記録をそのまま教材に埋め込まず、推論前に未来と他家の非公開情報を除きます。
+- Arenaの既存レビュー記録を入力候補に、engineの席別観測と各形式の不足情報を調べます。外部牌譜の復元や半荘一括解析の共通部分は、PlayとStudyの両方で必要になる処理を確認してから配置を決めます。教材を解く環境に研究用の実行環境を要求しません。
+- 固定した観測・候補別情報・選定規則・スキル辞書・テンプレートから基本教材を再生成します。事実の根拠がない場合や同点を扱えない場合は出題を保留します。生成AIによる再選定や指導は任意で、外部送信は既定で無効です。
+- 基本教材、解析結果、人の編集・生成AIの補足、個人履歴を分離します。再生成で編集を上書きせず、設問の固定IDと改訂版で履歴を照合します。個人データと配布用の合成例を分けます。
+
 ### `lisjong-play`
 
-`lisjong-play` は、first-party `lisjong-engine` を利用するHuman Play / presentation consumerを担当します。
+`lisjong-play` は、牌譜再生・局面可視化を主目的とします。卓・巡目移動・候補比較の表示をStudyから再利用できるようにし、既存の人間対局と観戦を維持します。
 
 主な責務:
 
@@ -529,6 +540,7 @@ Learningの意味・dataset解釈・学習目的・training entry pointは各AI 
 - Heuristic・既存AI契約・既存Learningなら `lisjong`、新規Learningの構築・説明なら `lisjong-learning`
 - environment接続、live participation、raw observation、Arena-executed population provenanceなら `lisjong-arena` Execution / Observation
 - Policy / agent matchup、seed / seat rotation、formal strength comparison、external benchmarkなら `lisjong-arena` Evaluation
+- 半荘の教育的評価・出題・学習履歴なら `lisjong-study`
 - Human-facing presentation / input / Human Play / spectator / replay consumerなら `lisjong-play`
 - repository boundary / dependency / ownership ruleの変更なら `lisjong-project`
 

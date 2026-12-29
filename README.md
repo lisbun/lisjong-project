@@ -2,6 +2,10 @@
 
 Project-wide architecture, repository boundaries, and roadmap for the lisjong ecosystem.
 
+## 中心となる取り組み
+
+[打牌研究室（仮称）の開発・外部公開ロードマップ](docs/study-roadmap.md)を中心に、麻雀の局面を解析し、牌譜上で根拠を確かめ、自分の判断を改善できる環境を育てます。対局AIの強さと人の学習への効果は別々に評価します。
+
 ## 作業を再開する入口
 
 [現在地](STATE.md)から対象のIssue / PRへ進み、必要に応じて[依存条件](BLOCKING.md)と[人の作業](HUMAN.md)を確認します。作業規則は[AGENTS.md](AGENTS.md)です。
@@ -10,7 +14,7 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 `lisjong-project` は、lisjong ecosystem 全体の設計・repository責務・依存方向・長期ロードマップを管理する documentation / project coordination repository です。
 
-いずれかのAIの棋力を高め、RiichiLabのDaily Ratingを主指標として測ります。次の数値目標は、現行版の基準値を確認してから決めます（[#151](https://github.com/lisbun/lisjong-project/issues/151)）。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)・[Learning](https://github.com/lisbun/lisjong-project/issues/74)・[現行判断 ADR 0012](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を参照してください。
+対局AIの研究では、RiichiLabのDaily Ratingを主指標として測ります。次の数値目標は、現行版の基準値を確認してから決めます（[#151](https://github.com/lisbun/lisjong-project/issues/151)）。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)・[Learning](https://github.com/lisbun/lisjong-project/issues/74)・[現行判断 ADR 0012](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)を参照してください。
 
 ## 正本の分担
 
@@ -40,11 +44,12 @@ GitHub上で確認できる現在進捗を本repositoryの恒久文書へ重複�
 | Repository | 主な責務 |
 | --- | --- |
 | `lisjong-project` | 横断設計と採用方針・重要判断。runtime依存には含めない |
-| [`lisjong`](https://github.com/lisbun/lisjong) | Heuristic、既存契約・計算部品、既存Learning資産 |
+| [`lisjong`](https://github.com/lisbun/lisjong) | 局面解析、候補比較、既存契約・計算部品とHeuristic・既存Learning資産の維持 |
 | `lisjong-learning` | 新規Learningのデータ解釈・学習・推論・解析・説明 |
 | [`lisjong-engine`](https://github.com/lisbun/lisjong-engine) | 日本式リーチ麻雀のルール、状態遷移、合法手、game / match進行、first-party deterministic execution substrate |
 | [`lisjong-arena`](https://github.com/lisbun/lisjong-arena) | AIをconcrete environmentで実行・観測し、controlled conditionで比較・評価するrepository。raw/source record、population provenance、formal strength evaluation |
-| [`lisjong-play`](https://github.com/lisbun/lisjong-play) | first-party `lisjong-engine` を利用するHuman Play / presentation consumer。human input、action-selection UX、GUI / CLI、spectator / replay等 |
+| [`lisjong-play`](https://github.com/lisbun/lisjong-play) | 牌譜再生、卓と解析情報の可視化。人間対局・観戦の維持 |
+| `lisjong-study` | 個人向けの半荘分析、教材自動生成、復習、能力診断、公開版の提供 |
 
 ## Learning / Arenaの責務境界
 
