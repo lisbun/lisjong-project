@@ -155,6 +155,8 @@ new canonical Learning capability
 - 固定した観測・候補別情報・選定規則・スキル辞書・テンプレートから基本教材を再生成します。事実の根拠がない場合や同点を扱えない場合は出題を保留します。生成AIによる再選定や指導は任意で、外部送信は既定で無効です。
 - 基本教材、解析結果、人の編集・生成AIの補足、個人履歴を分離します。再生成で編集を上書きせず、設問の固定IDと改訂版で履歴を照合します。個人データと配布用の合成例を分けます。
 
+Studyの生成時は、検証済みの記録から判断時点の情報だけを取り出し、独立解析（PositionAnalysis案）を結合します。PolicyDecisionは選択、AnalysisTraceは実際の処理の記録です。独立解析がない欄を選択確率や実戦結果で埋めません。実戦手は出題用の比較を作った後に、答え合わせ用として付けます。
+
 ### `lisjong-play`
 
 `lisjong-play` は、牌譜再生・局面可視化を主目的とします。卓・巡目移動・候補比較の表示をStudyから再利用できるようにし、既存の人間対局と観戦を維持します。
@@ -279,6 +281,12 @@ lisjong -X-> lisjong-arena
 `lisjong-arena -> lisjong-engine` はfirst-party execution backend利用のために許可します。Arena固有のevaluation semanticsやlisjong-owned Learning semanticsをengineへ持ち込みません。
 
 `lisjong-play -> lisjong-arena` は、Arena-owned bridge等をconcrete consumerとしてreuseする場合に許可しますが、Arena evaluation semanticsをHuman Playへ持ち込むことを意味しません。別のnon-Arena consumerも同じbridgeを必要とする等のconcrete needが生じた場合にplacement / extractionを再評価します。
+
+Studyの追加経路案は次のとおりです。矢印は利用側から提供側へ向けています。
+
+- 生成時は Study → Play の卓素材、Study → lisjong の候補解析、Study → Arena の版付き記録。ファイルで受け取れる部分はパッケージ依存を増やしません。
+- 復習時は静的HTMLと端末内の履歴だけで完結します。PlayからStudyへの逆依存や、個人用保管庫への依存は作りません。
+- Arenaの記録全体やPlayの答え合わせ付き表示データは解析入力に使いません。[照合手順](study-roadmap.md#最初の横断作業)に従います。
 
 `lisjong-project` はdocumentation / coordination repositoryでありruntime dependency graphには含めません。
 
