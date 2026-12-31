@@ -13,13 +13,15 @@ historicalなrepository boundary decisionは `docs/decisions/` のADRへ残し�
 
 ### `lisjong-project`
 
-横断設計、採用方針、重要判断と承認境界を管理します。現行判断と旧ADRの適用範囲は[ADR 0012](decisions/0012-independent-ai-development-and-evidence-based-adoption.md)、中心目標とStudy・Playの責務は[ADR 0013](decisions/0013-study-centered-goal-and-ownership.md)に従います。
+横断設計、採用方針、重要判断と承認境界を管理します。現行判断と旧ADRの適用範囲は[ADR 0012](decisions/0012-independent-ai-development-and-evidence-based-adoption.md)、中心目標とStudy・Playの責務は[ADR 0013](decisions/0013-study-centered-goal-and-ownership.md)、今後のAI開発の集約先は[ADR 0014](decisions/0014-consolidate-ai-development-in-lisjong.md)に従います。
 
 ### `lisjong-learning`
 
-新規Learningのsource解釈、特徴量・教師・ラベル、学習・モデルartifact、推論、行動選択と説明を一貫して所有します。推論に使った評価と参考予測・確定計算を区別します。既存資産の移管を要求しません。
+進行中のT1（[#155](https://github.com/lisbun/lisjong-project/issues/155)）を完了または中止まで担当します。その後は履歴として残し、新規開発をしません。使う部分はT1の終了後に `lisjong` へ移します（[#175](https://github.com/lisbun/lisjong-project/issues/175)）。推論に使った評価と参考予測・確定計算の区別は維持します。
 
 ### `lisjong`
+
+今後のAI開発の集約先です。共通計算、牌譜の復元、正解作成、学習・予測、今後の対局比較を担います。まだ移していない部品は、移すまでArenaの既存の実装を使います（段階は[#175](https://github.com/lisbun/lisjong-project/issues/175)）。内部の依存方向は[ADR 0014](decisions/0014-consolidate-ai-development-in-lisjong.md)に従います。
 
 局面解析の共通基盤として、判断時点の構造・受入・安全根拠を候補ごとに提供することを主な開発目標とします。Heuristicの判断・探索と既存AI契約、共通計算、既存Learning資産を所有します。[全体戦略](https://github.com/lisbun/lisjong-project/issues/84)に従い、単体強化は原則終了し、保守と具体的なHybrid・解析用途に必要な部品開発を担います。以下はこの範囲の例です。
 
@@ -49,7 +51,7 @@ Heuristic / Learned Policy
 InternalAction
 ```
 
-既存Learningのtraining entry pointも従来のownerに残します。外部runnerや正式棋力評価はArenaが担当します。
+既存Learningのtraining entry pointも `lisjong` に残します。外部対局への接続はArenaが担当します。正式棋力評価も、比較の部品を移すまではArenaが担当します。
 
 `lisjong` core（Policy contract / hand evaluation / belief / action vocabulary等）はML framework非依存を維持します。ML runtimeはoptional dependency + lazy importとし、weights / checkpointはrepository外のoperator-owned artifactとして扱います。model artifactはimmutable snapshotとし、arbitrary factory / callableを復元せず、identity不整合はload時にfail closedします。
 
@@ -81,6 +83,8 @@ RiichiEnv / RiichiLab固有型、WebSocket、credential、matchmaking、retry / 
 ### `lisjong-arena`
 
 `lisjong-arena` は、AIをconcrete environmentで **実行・観測** し、controlled conditionで **比較・評価** するrepositoryです。
+
+担当は、過去の実験と再現、seedの記録、外部対局への接続（今後のbotをつなぐために必要な最小の変更を含む）、進行中のT1と、残す機能の保守です。それ以外の新規開発はしません。以下は、既存の経路と、`lisjong` へ移すまで使う部品の責務です。
 
 target responsibilityは次の2本柱です。
 
@@ -137,7 +141,7 @@ existing Arena experiment
     = historical/reference implementation
 
 new canonical Learning capability
-    = lisjong-learning
+    = lisjong
 ```
 
 既存Arena implementationからは、invariants、failure modes、provenance requirements、scientific guardrailsを抽出して再利用します。bulk code migrationやArena code deletionをarchitecture変更の完了条件にしません。
@@ -149,7 +153,7 @@ new canonical Learning capability
 本人が対局後に牌譜を選び、振り返りから復習まで進める学習アプリケーションです。[打牌研究室の公開計画](study-roadmap.md)で利用体験と到達条件を定めます。
 
 - Studyは半荘内の判断の抽出・解析依頼・比較、教材としての採否、スキル分類、問題・解説、復習と成長の記録を所有します。Playの再生・描画を利用し、PlayがStudyや個人の履歴に依存しない方向を保ちます。
-- 一判断ごとの独立した解析結果、Policyの選択、実際に使った中間値を区別します。後から計算した受入差をモデルの内部理由とは断定しません。新規Learningの意味と推論はLearning側に残します。
+- 一判断ごとの独立した解析結果、Policyの選択、実際に使った中間値を区別します。後から計算した受入差をモデルの内部理由とは断定しません。学習モデルの意味と推論は `lisjong` に置き、Studyで再定義しません。
 - まず版付きの記録を介して連携します。原本・席・判断段階・席別観測を照合し、対象が合わない解析は結合しません。使うキーと、記録にない項目の扱いは[照合手順](study-roadmap.md#最初の横断作業)で定めます。全卓の原記録をそのまま教材に埋め込まず、推論前に未来と他家の非公開情報を除きます。
 - Arenaの既存レビュー記録を入力候補に、engineの席別観測と各形式の不足情報を調べます。外部牌譜の復元や半荘一括解析の共通部分は、PlayとStudyの両方で必要になる処理を確認してから配置を決めます。教材を解く環境に研究用の実行環境を要求しません。
 - 固定した観測・候補別情報・選定規則・スキル辞書・テンプレートから基本教材を再生成します。事実の根拠がない場合や同点を扱えない場合は出題を保留します。生成AIによる再選定や指導は任意で、外部送信は既定で無効です。
@@ -261,7 +265,7 @@ Mortal等のexternal competitorを含むbenchmarkでは、Arenaが選択したOS
 
 ## Dependency direction
 
-以下は既存経路です。Arenaと必要なPlayは新規Learningのconsumerになれます。具体的なbinding・通信・package・依存追加は未決です。AI coreからArenaへの実行時逆依存・循環依存、任意import、credential共有、private実装の無断公開を認めません。
+以下は既存経路です。今後のAI開発は `lisjong` に集約するため、新しいリポジトリ間の依存を増やしません。`lisjong` の牌譜の復元と対局比較は、追加オプションとしてRiichiEnvを利用できます。AI coreからArenaへの実行時逆依存・循環依存、任意import、credential共有、private実装の無断公開を認めません。
 
 ```text
 lisjong-arena -> lisjong
@@ -341,7 +345,7 @@ Arena-executed population / rotation / seed provenance
     -> lisjong-arena
 
 Policy / game performance evaluation
-    -> lisjong-arena
+    -> lisjong-arena（比較の部品を移した後は lisjong）
 
 External benchmark
     -> lisjong-arena
@@ -361,7 +365,7 @@ artifact
     -> producerが書き、schema ownerを明示
 ```
 
-既存HandBeliefの意味はlisjong、新規Learningの推定はlisjong-learningが所有します。予測・実際の判断・対局の改善は別の主張です。
+既存HandBeliefと、待ち読みなど今後の推定の意味は `lisjong` が所有します。進行中のT1は `lisjong-learning` に残します。予測・実際の判断・対局の改善は別の主張です。
 
 historical Arena experimentのartifact / identity / evidenceは、その時点のprovenanceを維持し、ownership変更を理由に遡及改名・再指定しません。
 
@@ -531,7 +535,7 @@ training execution host
     -> concrete workload owner / existing Arena operational surface when explicitly reused
 
 comparison runner
-    -> lisjong-arena evaluation
+    -> lisjong-arena evaluation（部品を移した後は lisjong）
 ```
 
 ### Game runner
@@ -557,9 +561,9 @@ Learningの意味・dataset解釈・学習目的・training entry pointは各AI 
 新しい機能や設計課題は、主たる意味契約のownerへ置きます。
 
 - 麻雀rules / state transition / scoringなら `lisjong-engine`
-- Heuristic・既存AI契約・既存Learningなら `lisjong`、新規Learningの構築・説明なら `lisjong-learning`
-- environment接続、live participation、raw observation、Arena-executed population provenanceなら `lisjong-arena` Execution / Observation
-- Policy / agent matchup、seed / seat rotation、formal strength comparison、external benchmarkなら `lisjong-arena` Evaluation
+- 今後のAI開発（共通計算、牌譜の復元、正解作成、学習・予測、新しい対局比較）なら `lisjong`
+- 進行中のT1なら `lisjong-learning` と `lisjong-arena` の既存Issue
+- 過去の実験の再現、seedの記録、稼働中のbot、外部対局への接続なら `lisjong-arena`
 - 半荘の教育的評価・出題・学習履歴なら `lisjong-study`
 - Human-facing presentation / input / Human Play / spectator / replay consumerなら `lisjong-play`
 - repository boundary / dependency / ownership ruleの変更なら `lisjong-project`

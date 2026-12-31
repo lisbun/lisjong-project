@@ -1,6 +1,8 @@
 # ADR 0002: External execution and observation ownership
 
 > **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 維持。外部接続・観測はArena。AI側の記述は対象AI ownerに読み替える。 以下は当時の記録。
+>
+> 2026-12-31 追記：一部を[ADR 0014](0014-consolidate-ai-development-in-lisjong.md)で更新する。
 
 - Status: Accepted
 - Date: 2026-08-22

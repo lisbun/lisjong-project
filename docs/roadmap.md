@@ -553,7 +553,7 @@ raw execution dataとAI意味付けを分離します。privileged offline / gro
 
 ## Learning / Arena Evaluation Track
 
-新規Learningは `lisjong-learning`、既存Learningは元のownerが管理し、Arenaはsource生成と棋力評価を担います。
+今後の学習・予測は `lisjong` に集約します（[ADR 0014](decisions/0014-consolidate-ai-development-in-lisjong.md)）。進行中のT1は従来の担当のまま完了させます。Arenaは、移すまでの間、既存のsource生成と棋力評価を担います。
 
 ```text
 Arena execution / observation
