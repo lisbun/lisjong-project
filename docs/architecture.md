@@ -84,7 +84,7 @@ RiichiEnv / RiichiLab固有型、WebSocket、credential、matchmaking、retry / 
 
 `lisjong-arena` は、AIをconcrete environmentで **実行・観測** し、controlled conditionで **比較・評価** するrepositoryです。
 
-新規開発は終了し、過去の実験と再現、seedの記録、稼働中のbot、進行中のT1を担当します。以下は、既存の経路と、`lisjong` へ移すまで使う部品の責務です。
+担当は、過去の実験と再現、seedの記録、外部対局への接続（今後のbotをつなぐために必要な最小の変更を含む）、進行中のT1と、残す機能の保守です。それ以外の新規開発はしません。以下は、既存の経路と、`lisjong` へ移すまで使う部品の責務です。
 
 target responsibilityは次の2本柱です。
 
@@ -345,7 +345,7 @@ Arena-executed population / rotation / seed provenance
     -> lisjong-arena
 
 Policy / game performance evaluation
-    -> lisjong-arena
+    -> lisjong-arena（比較の部品を移した後は lisjong）
 
 External benchmark
     -> lisjong-arena
@@ -535,7 +535,7 @@ training execution host
     -> concrete workload owner / existing Arena operational surface when explicitly reused
 
 comparison runner
-    -> lisjong-arena evaluation
+    -> lisjong-arena evaluation（部品を移した後は lisjong）
 ```
 
 ### Game runner

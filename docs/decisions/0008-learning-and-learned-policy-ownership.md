@@ -1,6 +1,8 @@
 # ADR 0008: Learning and Learned Policy ownership
 
 > **Status（2026-12-12）** [ADR 0012](0012-independent-ai-development-and-evidence-based-adoption.md) — 単一AI ownerを置換。source再構築、学習・推論の意味、artifact、hostingと依存の分離・段階的再利用を継承。 以下は当時の記録。
+>
+> 2026-12-31 追記：一部を[ADR 0014](0014-consolidate-ai-development-in-lisjong.md)で更新する。
 
 - Status: Accepted
 - Date: 2026-09-22
