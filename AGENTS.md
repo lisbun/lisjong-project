@@ -4,7 +4,7 @@
 
 [STATE](STATE.md)は現在地と次の判断の索引（通常50行以内）。作業に関係するIssue / PRの最新本文・コメント・状態と、必要時だけ[依存条件](BLOCKING.md)・[人の作業](HUMAN.md)を確認する。リンク先全件の巡回は不要。
 
-- 進捗・結果はIssue / PR、横断設計は[Architecture](docs/architecture.md)、長期能力は[Roadmap](docs/roadmap.md)。実装は各ownerに置く。#84は全体、#74はLearning、#75は分担、#142は移行の正本。
+- 進捗・結果はIssue / PR、横断設計は[Architecture](docs/architecture.md)、長期能力は[Roadmap](docs/roadmap.md)。実装は各ownerに置く。#84は全体、#74はLearning、#175は分担と集約の移行、#142は移行の正本。
 - 報告・観測・独立検証を区別し、不明点を補完しない。比較の担当と事前登録を確認し重複起動を防ぐ。文書変更はPRで差分と参照先を検証する。
 - 引継ぎ時は変わったNow / Next、対象作業固有の依存・必要証拠、人の回答や作業（理由と未回答時の動き）のみ該当ファイルに反映する。解消済み項目は除き、ログや一般TODOを蓄積しない。
 

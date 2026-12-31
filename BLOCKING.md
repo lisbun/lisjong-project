@@ -6,4 +6,6 @@
 | 次の数値目標（[#151](https://github.com/lisbun/lisjong-project/issues/151)） | 決め方の[ユーザー判断](HUMAN.md)。公式値を取り直す場合は、1体あたり30日以内に2,000半荘以上の対局と、その実行・費用の個別承認 | 文書・registryの整合、開発 |
 | Learningの追加取得・学習（[#155](https://github.com/lisbun/lisjong-project/issues/155) T1） | 過去の承認はその計画限り。追加分は[#86](https://github.com/lisbun/lisjong-project/issues/86)の用途別条件、[Arena #644](https://github.com/lisbun/lisjong-arena/issues/644)の取得条件、[#74の既使用・除外範囲](https://github.com/lisbun/lisjong-project/issues/74#issuecomment-8080893164)・評価予約との照合、個別の実行承認 | 既存記録の分析・改善設計 |
 | 新規AWS課金 | [請求照合](HUMAN.md)と該当月の実額・残額、最悪額・計画・事前承認。月USD 20は既支出込み・credit適用前、超過は別承認 | 無課金の作業 |
-| 門前非リーチ（#152に集約）、打牌行動尤度研究（保留） | 前者は具体的な解析価値または守備課題、適格データ、独立した正負例数と費用の見通し、ユーザー判断、後者は原則#285のA1結果または終了判断と独立support・収支・費用の根拠 | #285の凍結計画と新規Learningは独立 |
+| 待ち読みの学習・評価（[lisjong #421](https://github.com/lisbun/lisjong/issues/421)。門前非リーチを含む） | 牌譜の復元の移動、層別の件数確認、実行票と独立レビュー、取得・学習の個別承認 | 定義と正解作成（合成データのみ。開始はユーザー判断） |
+| `lisjong-learning` からの移動（[#175](https://github.com/lisbun/lisjong-project/issues/175)） | T1の終了、ファイルごとの権利と内容の確認 | 方針文書の更新、牌譜の復元の抜き出し |
+| 打牌行動尤度研究（保留） | 原則#285のA1結果または終了判断と独立support・収支・費用の根拠 | #285の凍結計画と新規の学習は独立 |
