@@ -16,8 +16,8 @@
 
 1. 進行中のT1（learning-bot）を完了または中止まで進める。段階Cは、停止した区間の[再試行の開始前まで記録済み](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-8251913592)。以後の状態と承認範囲は[#155](https://github.com/lisbun/lisjong-project/issues/155)を確認する。
 2. 次の数値目標を、[非公式の推定](https://github.com/lisbun/lisjong-project/issues/151#issuecomment-8037417053)を目安に決めるか、公式値を取り直してから決めるかを、ユーザーが#151で判断する。順位表の掲載条件が2,000半荘に変わり、追加対局なしでは公式値を取れない。
-3. 待ち読みは、T1の結果を待たずに[先行して着手する](https://github.com/lisbun/lisjong-project/issues/152#issuecomment-8266768984)。設計は[lisjong #421](https://github.com/lisbun/lisjong/issues/421)。定義と正解作成を[lisjong #423](https://github.com/lisbun/lisjong/pull/423)で実装した。次は牌譜の復元の移動と、層別の件数の確認。新しい牌譜の取得は事前承認。手牌推定など、待ち読み以外のHB-R0は、T1の本比較の結果が出た時か途中で止まった時に、ユーザーが着手を再判断する。山読みは[#174](https://github.com/lisbun/lisjong-project/issues/174)で保留を解除した。
-4. AI開発の`lisjong`への集約を、[#175](https://github.com/lisbun/lisjong-project/issues/175)の段階に従って進める。`lisjong-learning` からの移動はT1の終了後。
+3. 待ち読みは、T1の結果を待たずに[先行して着手する](https://github.com/lisbun/lisjong-project/issues/152#issuecomment-8266768984)。設計は[lisjong #421](https://github.com/lisbun/lisjong/issues/421)。定義と正解作成、牌譜の復元、件数を数えるtoolは実装済み。次は、取得済みの176対局で層別の件数を確認する。新しい牌譜の取得は事前承認。手牌推定など、待ち読み以外のHB-R0は、T1の本比較の結果が出た時か途中で止まった時に、ユーザーが着手を再判断する。山読みは[#174](https://github.com/lisbun/lisjong-project/issues/174)で保留を解除した。
+4. AI開発の`lisjong`への集約を、[#175](https://github.com/lisbun/lisjong-project/issues/175)の段階に従って進める。終了した実験のコードとテストは[削除済み](https://github.com/lisbun/lisjong/pull/428)。`lisjong-learning` からの移動はT1の終了後。
 5. T1の終了後に、ArenaとLearningの `AGENTS.md` を[共通ルール](docs/development-rules.md)へ切り替える（[Arena #677](https://github.com/lisbun/lisjong-arena/pull/677)、[Learning #47](https://github.com/lisbun/lisjong-learning/pull/47)）。
 
 純粋Heuristicの追加強化は原則終了。Learning・Hybridに集中する。[lisjong #285](https://github.com/lisbun/lisjong/issues/285)はHandBeliefと独立に保留。門前非リーチの待ち読みは、[#152の決定](https://github.com/lisbun/lisjong-project/issues/152#issuecomment-8266768984)により対象に含める。正式半荘の予定はない（[開始条件](docs/engine-evaluation-transition.md)）。
