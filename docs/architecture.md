@@ -17,7 +17,7 @@ historicalなrepository boundary decisionは `docs/decisions/` のADRへ残し�
 
 ### `lisjong-learning`
 
-進行中のT1（[#155](https://github.com/lisbun/lisjong-project/issues/155)）を完了または中止まで担当します。その後は履歴として残し、新規開発をしません。使う部分はT1の終了後に `lisjong` へ移します（[#175](https://github.com/lisbun/lisjong-project/issues/175)）。推論に使った評価と参考予測・確定計算の区別は維持します。
+T1（[#155](https://github.com/lisbun/lisjong-project/issues/155)、完了）までの学習AIの履歴です。新規開発をしません。使う部分だけを `lisjong` へ移します（[#175](https://github.com/lisbun/lisjong-project/issues/175)）。推論に使った評価と参考予測・確定計算の区別は維持します。
 
 ### `lisjong`
 
@@ -84,7 +84,7 @@ RiichiEnv / RiichiLab固有型、WebSocket、credential、matchmaking、retry / 
 
 `lisjong-arena` は、AIをconcrete environmentで **実行・観測** し、controlled conditionで **比較・評価** するrepositoryです。
 
-担当は、過去の実験と再現、seedの記録、外部対局への接続（今後のbotをつなぐために必要な最小の変更を含む）、進行中のT1と、残す機能の保守です。それ以外の新規開発はしません。以下は、既存の経路と、`lisjong` へ移すまで使う部品の責務です。
+担当は、過去の実験と再現、seedの記録、外部対局への接続（今後のbotをつなぐために必要な最小の変更を含む）と、残す機能の保守です。それ以外の新規開発はしません。以下は、既存の経路と、`lisjong` へ移すまで使う部品の責務です。
 
 target responsibilityは次の2本柱です。
 
@@ -365,7 +365,7 @@ artifact
     -> producerが書き、schema ownerを明示
 ```
 
-既存HandBeliefと、待ち読みなど今後の推定の意味は `lisjong` が所有します。進行中のT1は `lisjong-learning` に残します。予測・実際の判断・対局の改善は別の主張です。
+既存HandBeliefと、待ち読みなど今後の推定の意味は `lisjong` が所有します。完了したT1の記録は `lisjong-learning` に残します。予測・実際の判断・対局の改善は別の主張です。
 
 historical Arena experimentのartifact / identity / evidenceは、その時点のprovenanceを維持し、ownership変更を理由に遡及改名・再指定しません。
 
@@ -562,7 +562,6 @@ Learningの意味・dataset解釈・学習目的・training entry pointは各AI 
 
 - 麻雀rules / state transition / scoringなら `lisjong-engine`
 - 今後のAI開発（共通計算、牌譜の復元、正解作成、学習・予測、新しい対局比較）なら `lisjong`
-- 進行中のT1なら `lisjong-learning` と `lisjong-arena` の既存Issue
 - 過去の実験の再現、seedの記録、稼働中のbot、外部対局への接続なら `lisjong-arena`
 - 半荘の教育的評価・出題・学習履歴なら `lisjong-study`
 - Human-facing presentation / input / Human Play / spectator / replay consumerなら `lisjong-play`

@@ -60,7 +60,7 @@
 | ベンチマークだけが伸びる | 見ていない相手・別の開発標本で再確認し、正式比較は重要な決定に絞る | 開発の不確実性が残る。無効な正式比較を強行しない |
 | 体系の保守自体が目的になる | 実際のIssueで仮説・検証・判断が変わらない項目は統合または参考資料化 | 詳細な記録が減る。理由と旧IDは残す |
 
-[Project #140](https://github.com/lisbun/lisjong-project/issues/140)で終了した恒常的なKPI整備、[#134](https://github.com/lisbun/lisjong-project/issues/134)の汎用判断評価器・分散削減、無人loopの再開は提案しない。旧R1・[P1](https://github.com/lisbun/lisjong-arena/issues/558)の不支持は当該候補に限定。[#285](https://github.com/lisbun/lisjong/issues/285)・[#387](https://github.com/lisbun/lisjong/issues/387)の未実行部分や学習・正式評価の予定をこの文書で変更しない。七対子の一律抑制、役満別の専用Policy、候補Bの単純規則は現段階では優先しない。
+[Project #140](https://github.com/lisbun/lisjong-project/issues/140)で終了した恒常的なKPI整備、[#134](https://github.com/lisbun/lisjong-project/issues/134)の汎用判断評価器・分散削減、無人loopの再開は提案しない。旧R1・[P1](https://github.com/lisbun/lisjong-arena/issues/558)の不支持は当該候補に限定。[#285](https://github.com/lisbun/lisjong/issues/285)・[#387](https://github.com/lisbun/lisjong/issues/387)の未実行部分（どちらも終了）や学習・正式評価の予定をこの文書で変更しない。七対子の一律抑制、役満別の専用Policy、候補Bの単純規則は現段階では優先しない。
 
 ## 4　未解決の判断
 
