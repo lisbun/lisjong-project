@@ -1,5 +1,7 @@
 # Seed allocation / provenance contract
 
+> 2027-01-01：この契約はArenaの既存の記録だけに適用する。今後の `lisjong` のseedは[開発の共通ルール](development-rules.md)に従い、`lisjong` の1ファイルで管理する（[ADR 0015](decisions/0015-lighten-development-rules.md)）。
+
 ## Purpose
 
 本書は、lisjong ecosystem における scientific / qualification / evaluation / training population の seed allocation と provenance を相互運用可能にする **project-wide normative contract** です。
@@ -30,7 +32,6 @@ allocation / freshness          allocation / freshness
 - `lisjong-project` は executable ledger を所有しない。
 - population を生成・実行する owner repository が、そのpopulationの authoritative allocation record を所有する。
 - Arenaが実行・評価するpopulationは `lisjong-arena` が所有する。
-- `lisjong` が実行する対局比較のseedは、例外としてArenaの記録で予約する（[ADR 0014](decisions/0014-consolidate-ai-development-in-lisjong.md)）。`lisjong` の版の記録方法は、最初の予約の前に決める。
 - lisjongまたはlisjong-learningが自ら生成するtraining / self-play populationは、具体的producerが成立した時点から当該ownerが管理する。
 - repository間の非重複は、scientific protocolが要求する場合だけ explicit contract として検証する。
 - ownerの違いだけを理由に、同じ整数seedを常に衝突扱いしない。

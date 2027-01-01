@@ -574,6 +574,8 @@ Learningの意味・dataset解釈・学習目的・training entry pointは各AI 
 
 ## Seed allocation / provenance
 
+今後の `lisjong` のseedは `lisjong` の1ファイルで管理します（[ADR 0015](decisions/0015-lighten-development-rules.md)）。以下はArenaの既存の記録に適用します。
+
 scientific / qualification / evaluation / training populationのseed allocationは、ecosystem-wide single registryではなく **owner-scoped authoritative ledger** で管理します。
 
 Arena実行分はArena、各AI自身が生成するpopulationは具体的なproducer成立時に当該ownerが管理します。
