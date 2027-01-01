@@ -162,3 +162,14 @@ Qhat(a) = V + τ (log π(a) − Σ_b π(b) log π(b))
 - 公式の日次ZIPの取得は、[Arena #644の決定](https://github.com/lisbun/lisjong-arena/issues/644#issuecomment-7741162320)によりHOLD。
 
 統計上の注意は [Mahjong evaluation statistics](../mahjong-evaluation-statistics.md) に従う。外部sourceの境界は [ADR 0003](../decisions/0003-external-research-source-use-boundary.md) を維持する。無料レビューの大量自動処理、牌譜の外部送信、出力の学習利用や再配布は、別の確認と承認が要る。
+
+## 10. v2613の差分（2026-12-22公開、2027-01-01 UTC確認）
+
+[Project #184](https://github.com/lisbun/lisjong-project/issues/184)の静的調査で確認した。取得・実行・照合はしていない。
+
+- [Mikiri v2613](https://github.com/nanomena/mikiri/releases/tag/v2613)（commit `5437f90729039208f87f6202024e7c02d82fdf59`）で、四麻・四麻H・三麻の重みが更新された。
+- 作者の公表値では、天鳳七段の配点で前の版（261216）より1半荘あたり+0.64 pt（区間+0.39〜+0.89。水準の記載は確認できていない）。
+- 公表SHA-256は、四麻 `18fcb4e40aab77cb4d652614c27719f87ad446c97b5a6a218fa3cb1c30ef6a69`。
+- 重みのライセンス本文は、v2612とハッシュが同じで、条件は変わっていない。8章の読み取りがそのまま当てはまる。
+- M1の教師はv2612。v2613へ替える場合は別のモデルとして来歴を分ける。
+- ほかの公開AIとの比較は[横断調査](public-mahjong-ai-survey-2027-01.md)を見る。
