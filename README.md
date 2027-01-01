@@ -8,7 +8,7 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 ## 作業を再開する入口
 
-[現在地](STATE.md)から対象のIssue / PRへ進み、必要に応じて[依存条件](BLOCKING.md)と[人の作業](HUMAN.md)を確認します。作業規則は[AGENTS.md](AGENTS.md)です。
+[現在地](STATE.md)から対象のIssue / PRへ進み、必要に応じて[依存条件](BLOCKING.md)と[人の作業](HUMAN.md)を確認します。作業規則は[開発の共通ルール](docs/development-rules.md)です。
 
 ## 目的
 
@@ -123,6 +123,7 @@ repository境界そのものを変更する提案や、複数repositoryへまた
 - [ADR 0012: Independent AI Development and Evidence-Based Adoption](docs/decisions/0012-independent-ai-development-and-evidence-based-adoption.md)（現行。旧ADRの適用範囲を含む）
 - [ADR 0013: Study-Centered Goal and Repository Ownership](docs/decisions/0013-study-centered-goal-and-ownership.md)（現行。中心目標とStudy・Playの責務）
 - [ADR 0014: Consolidate AI Development in lisjong](docs/decisions/0014-consolidate-ai-development-in-lisjong.md)（現行。今後のAI開発の集約先）
+- [ADR 0015: Lighten Development Rules](docs/decisions/0015-lighten-development-rules.md)（現行。開発の手続きを軽くする）
 
 Heuristic正式評価の切替条件は [engine移行方針](docs/engine-evaluation-transition.md) を参照してください。
 Issueの旧本文の保存文書: [全体戦略 #84](docs/history/issue-84-until-2026-12-22.md)、[Learningの方針 #74](docs/history/issue-74-until-2026-12-22.md)（履歴。現行の方針は各Issueの本文）。
