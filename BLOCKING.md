@@ -8,4 +8,4 @@
 | 新規AWS課金 | [請求照合](HUMAN.md)と該当月の実額・残額、最悪額・計画・事前承認。月USD 20は既支出込み・credit適用前、超過は別承認 | 無課金の作業 |
 | 待ち読みの学習・評価（[lisjong #421](https://github.com/lisbun/lisjong/issues/421)。門前非リーチを含む） | 層別の件数確認、入力と判定方法の独立レビュー1回、新しい牌譜を取得する場合の承認 | 学習・予測の実装 |
 | `lisjong-learning` からの移動（[#175](https://github.com/lisbun/lisjong-project/issues/175)） | ファイルごとの権利と内容の確認（T1は終了） | 移す部分の洗い出し |
-| 打牌行動尤度研究（保留） | 原則#285のA1結果または終了判断と独立support・収支・費用の根拠 | #285の凍結計画と新規の学習は独立 |
+| 打牌行動尤度研究（保留） | 独立support・収支・費用の根拠（[lisjong #285](https://github.com/lisbun/lisjong/issues/285)は終了） | 新規の学習 |

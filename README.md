@@ -45,9 +45,9 @@ GitHub上で確認できる現在進捗を本repositoryの恒久文書へ重複�
 | --- | --- |
 | `lisjong-project` | 横断設計と採用方針・重要判断。runtime依存には含めない |
 | [`lisjong`](https://github.com/lisbun/lisjong) | 今後のAI開発の集約先。共通計算、局面解析、牌譜の復元、学習・予測、今後の対局比較、既存契約とHeuristic・既存Learning資産の維持 |
-| `lisjong-learning` | 進行中のT1を担当。終了後は履歴として残し、新規開発をしない |
+| `lisjong-learning` | T1（2027-01-01に完了）までの学習AIの履歴。新規開発をしない |
 | [`lisjong-engine`](https://github.com/lisbun/lisjong-engine) | 日本式リーチ麻雀のルール、状態遷移、合法手、game / match進行、first-party deterministic execution substrate |
-| [`lisjong-arena`](https://github.com/lisbun/lisjong-arena) | 過去の実験と再現、seedの記録、外部対局への接続、進行中のT1と、残す機能の保守。それ以外の新規開発はしない |
+| [`lisjong-arena`](https://github.com/lisbun/lisjong-arena) | 過去の実験と再現、seedの記録、外部対局への接続と、残す機能の保守。それ以外の新規開発はしない |
 | [`lisjong-play`](https://github.com/lisbun/lisjong-play) | 牌譜再生、卓と解析情報の可視化。人間対局・観戦の維持 |
 | `lisjong-study` | 個人向けの半荘分析、教材自動生成、復習、能力診断、公開版の提供 |
 
@@ -100,7 +100,7 @@ seed allocation / freshness / cross-owner provenanceの横断contractは [Seed a
 
 ## Issue placement
 
-主たる意味契約のownerで扱います。今後のAI開発は `lisjong`、進行中のT1は従来の担当、過去の実験・seed・外部対局への接続はArenaへ置きます。詳細は[責務と依存方向](docs/architecture.md#issue-placement-rules)を参照してください。
+主たる意味契約のownerで扱います。今後のAI開発は `lisjong`、過去の実験・seed・外部対局への接続はArenaへ置きます。詳細は[責務と依存方向](docs/architecture.md#issue-placement-rules)を参照してください。
 
 repository境界そのものを変更する提案や、複数repositoryへまたがる設計判断は `lisjong-project` で扱います。個別repository内部の実装・設計・進捗は、それぞれのrepositoryで管理します。
 

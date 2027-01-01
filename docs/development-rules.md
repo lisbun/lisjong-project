@@ -4,7 +4,7 @@
 
 旧来の継続承認・レビュー規則（Project #106・#118・#135・#137・#138・#142・#172）は、このルールに置き換える。既存Issueに残る「個別承認」「独立レビュー」の記述も、このルールを優先する。
 
-**例外:** 進行中のT1（[#155](https://github.com/lisbun/lisjong-project/issues/155)）は、終わるまで従来のルール・条件・承認範囲のまま続ける。`lisjong-arena` と `lisjong-learning` の `AGENTS.md` は、T1の終了後に切り替える。
+T1（[#155](https://github.com/lisbun/lisjong-project/issues/155)）だけに従来のルールを残した例外は、T1の完了で終わった。現在、例外はない。
 
 ## 必ず守る
 
