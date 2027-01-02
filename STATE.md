@@ -17,7 +17,7 @@
 
 1. T1のモデルM1は、対Stableで[GO](https://github.com/lisbun/lisjong-project/issues/155#issuecomment-8268815164)だったが、Epsilon-Prism v4.0 Attackには[大きく負け越した](https://github.com/lisbun/lisjong-project/issues/184#issuecomment-8288278349)（段階A専用ルール、1席あたり−23.2 pt）。M1の解析・強化・採用とRiichiLabへの参加は[保留](https://github.com/lisbun/lisjong-project/issues/181#issuecomment-8292970973)（2027-01-02 ユーザー決定）。次は、Miai本体を土台に放銃率で判断を補正すると強くなるかの検証を、[#155](https://github.com/lisbun/lisjong-project/issues/155)の「次の順序」に従って計画する（実行は未承認）。
 2. 次の数値目標を、[非公式の推定](https://github.com/lisbun/lisjong-project/issues/151#issuecomment-8037417053)を目安に決めるか、公式値を取り直してから決めるかを、ユーザーが#151で判断する。順位表の掲載条件が2,000半荘に変わり、追加対局なしでは公式値を取れない。
-3. 待ち読みは[lisjong #421](https://github.com/lisbun/lisjong/issues/421)で進める。放銃率は[15区分中14区分が合格](https://github.com/lisbun/lisjong/issues/421#issuecomment-8289801446)し、本人用の打牌研究室の表示に接続した。棋力への効果は未測定。手牌推定など、待ち読み以外のHB-R0は、T1の結果が出たので、ユーザーが着手を再判断する。山読みは[#174](https://github.com/lisbun/lisjong-project/issues/174)で保留を解除した。
+3. 待ち読みは[lisjong #421](https://github.com/lisbun/lisjong/issues/421)で進める。放銃率は[15区分中14区分が合格](https://github.com/lisbun/lisjong/issues/421#issuecomment-8289801446)し、本人用の画面の表示に接続した。棋力への効果は未測定。手牌推定など、待ち読み以外のHB-R0は、T1の結果が出たので、ユーザーが着手を再判断する。山読みは[#174](https://github.com/lisbun/lisjong-project/issues/174)で保留を解除した。
 4. AI開発の`lisjong`への集約は[完了](https://github.com/lisbun/lisjong-project/issues/175)。`lisjong-learning` とArenaに残る部品は、使うと決まった時に、その作業のIssueで必要な分だけ移す（2027-01-02 ユーザー決定）。
 
 純粋Heuristicの追加強化は原則終了。Learning・Hybridに集中する。[lisjong #285](https://github.com/lisbun/lisjong/issues/285)は正式試験をせずに終了（精度は未判定）。門前非リーチの待ち読みは、[#152の決定](https://github.com/lisbun/lisjong-project/issues/152#issuecomment-8266768984)により対象に含める。正式半荘の予定はない（[開始条件](docs/engine-evaluation-transition.md)）。

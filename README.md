@@ -4,7 +4,7 @@ Project-wide architecture, repository boundaries, and roadmap for the lisjong ec
 
 ## 中心となる取り組み
 
-[打牌研究室（仮称）の開発・外部公開ロードマップ](docs/study-roadmap.md)を中心に、麻雀の局面を解析し、牌譜上で根拠を確かめ、自分の判断を改善できる環境を育てます。対局AIの強さと人の学習への効果は別々に評価します（[決定と範囲 ADR 0013](docs/decisions/0013-study-centered-goal-and-ownership.md)）。
+[lisjong-studyの開発・外部公開ロードマップ](docs/study-roadmap.md)を中心に、麻雀の局面を解析し、牌譜上で根拠を確かめ、自分の判断を改善できる環境を育てます。対局AIの強さと人の学習への効果は別々に評価します（[決定と範囲 ADR 0013](docs/decisions/0013-study-centered-goal-and-ownership.md)）。
 
 ## 作業を再開する入口
 

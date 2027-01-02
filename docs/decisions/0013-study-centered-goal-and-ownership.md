@@ -4,6 +4,8 @@
 
 中心目標は2026-12-30 JSTに[ユーザーが決定](https://github.com/lisbun/lisjong-project/issues/84#issuecomment-8192270488)。以下の責務分担と依存方向は、本ADRを含む[PR #170](https://github.com/lisbun/lisjong-project/pull/170)のmergeをもって採用する。
 
+**改称（2027-01-02、ユーザー決定）：** 「打牌研究室（仮称）」は、リポジトリと同じ `lisjong-study` と呼ぶ。本文は決定時のまま残す。目標と分担は変わらない。
+
 ## 決定
 
 1. 打牌研究室（仮称）を、lisjongプロジェクトの中心目標とする。自分の牌譜から学び、次の対局で判断を改善できる環境を、個人利用から一般公開へ育てる。
