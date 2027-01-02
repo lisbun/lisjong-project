@@ -1,14 +1,14 @@
 # 麻雀の練習・検討ツール3例から学ぶ
 
-2026-12-30 ／ [打牌研究室の公開ロードマップ](study-roadmap.md)に対する調査記録 ／ [Project #169](https://github.com/lisbun/lisjong-project/issues/169)
+2026-12-30 ／ [lisjong-studyの公開ロードマップ](study-roadmap.md)に対する調査記録 ／ [Project #169](https://github.com/lisbun/lisjong-project/issues/169)
 
-**まず試すのは、同じ問題を覚えた人が、条件の違う初見の一問でも判断できるかを確かめる練習。** 悪手の反復、複数AIでの検討、局面編集はすでに先行例がある。打牌研究室では、この三つを「判断が変わる条件を自分で説明できる」という学習目標につなぐ。
+**まず試すのは、同じ問題を覚えた人が、条件の違う初見の一問でも判断できるかを確かめる練習。** 悪手の反復、複数AIでの検討、局面編集はすでに先行例がある。lisjong-studyでは、この三つを「判断が変わる条件を自分で説明できる」という学習目標につなぐ。
 
 ## 確認範囲
 
 公開された説明・画面・一部のソースを静的に調べた。Android版の導入、実戦、通信の実測、推定精度・教育効果の比較はしていない。ソースとREADMEへのリンクは確認したコミットに固定した。ブラウザ版の公開ページは更新されることがある。記載のない機能の有無は判定しない。
 
-| 事例 | 資料で確認した仕組み | 打牌研究室で検討する点 |
+| 事例 | 資料で確認した仕組み | lisjong-studyで検討する点 |
 |---|---|---|
 | [雀砥 v1.2](https://github.com/kurihiro2414-prog/janto/releases/tag/v1.2)（Android） | [対局・検討・復習](https://github.com/kurihiro2414-prog/janto/blob/b7f5cb4903bc66753c03b16ebcd8b5f1cd7276f8/README.md)が端末で完結。弱点レポートと、解説を外部の生成AIへ任意に依頼する導線がある | 手から直接回答し、許容できる別解も扱う。答えを見た直後と日を置いた回答を分ける |
 | [MIAI Trainer](https://mentangping9-bit.github.io/miai-trainer/?lang=ja)（ブラウザ） | [作者の説明](https://github.com/mentangping9-bit/miai-trainer/blob/734ee18d40ff151c86e2ca5d1fe69b66c24735d8/README.md)では複数モデルを順次実行。損失別に該当手へ移動し、局面にタグ・メモを付け、条件を編集して再検討・打ち直しができる | Playで差が生じた手へ移動し、Studyで条件を一つ変えた対照問題につなぐ |
