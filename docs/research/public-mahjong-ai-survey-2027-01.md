@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 1 | **Epsilon-Prism v4.0**（コードGPL-3.0、重みMIT） | Miaiと別に育った強いAIとして、固定の対戦相手にする。教師の候補にもなる | 手ごとの価値の差を示す参照AI。局面を変えて解析し直す「もしも」 |
 | 2 | **yamawake-mahjong-arena**（MIT） | 途中の局面から打ち直す`play_out`を、[#155](https://github.com/lisbun/lisjong-project/issues/155)の分岐評価の試験に使う。採点・待ち・合法手の照合 | 「別の牌を引いたら」「この手なら何点か」の計算の照合 |
-| 3 | **PxR**（コードMIT、重みCC BY-NC 4.0） | 相手の手牌の予測から山の残り枚数を出し、打牌に使う設計の実例。[#174](https://github.com/lisbun/lisjong-project/issues/174)・[#166](https://github.com/lisbun/lisjong-project/issues/166)の参考 | 判断の照合に使うAIの候補。重みは非営利に限られる |
+| 3 | **PxR**（コードMIT、重みはv1.3からMIT、v1.2まではCC BY-NC 4.0） | 相手の手牌の予測から山の残り枚数を出し、打牌に使う設計の実例。[#174](https://github.com/lisbun/lisjong-project/issues/174)・[#166](https://github.com/lisbun/lisjong-project/issues/166)の参考 | 判断の照合に使うAIの候補。v1.2までの重みは非営利に限られる |
 
 - Hydraは重みが公開されておらず、ライセンスの表示もない。設計の着想だけを使う。
 - Mushin、KAI、mayumiは、公開された本体も重みも見つからなかった。
@@ -19,6 +19,7 @@
 - 確認日は2027-01-01 UTC。公開ページとソースを読んだだけで、**重み・実行物の取得、外部コードのclone・実行、対局、学習はしていない。**
 - 強さ・速さ・一致率は、断りがなければ作者の公表値。独立に確かめたものはない。ハッシュもページに書かれた値で、照合していない。
 - 「推測」と書いた箇所以外は、リンク先の版で確かめた。RiichiLab上の同名botと公開版が同じモデルかどうかは、どのAIでも未確認。
+- **2027-01-02 追記**：PxRの重みv1.3が公開され、v1.3からMITになった。1・3・6・8章のPxRの重みの条件だけを更新した。PxRの構造（4・5・7章）はv1.0.1を読んだ結果のままで、v1.1.0との差は確認していない。
 - ライセンスの読み取りは法的な判断ではない。使う前に、対象の版の原文を読み直す（[#86](https://github.com/lisbun/lisjong-project/issues/86)、[ADR 0003](../decisions/0003-external-research-source-use-boundary.md)）。
 - 参考資料であり、採用、取得、実行、計画の変更を承認するものではない。
 
@@ -29,6 +30,7 @@
 | [Epsilon-Prism 4P v4.0](https://github.com/KoutaChan/Epsilon/releases/tag/epsilon-prism-4p-v4.0)（`1332c80`） | 学習・対局・解析のコード、重み3種、解析アプリ | GPL-3.0 | MIT | **候補** |
 | [yamawake-mahjong-arena v0.21.1](https://github.com/ShintaroMinami/yamawake-mahjong-arena/tree/bfc2fb8ad21f0811728175e1cfddab602e638ce3)（`bfc2fb8`） | 対戦環境、打ち直し、軽量bot 2種 | MIT（取り込んだRiichiEnvはApache-2.0） | 軽量bot `suzume` を同梱。教師はMortal-S42 | **候補**。`suzume` は教師に使わない |
 | [PxR v1.0.1](https://github.com/ShintaroMinami/pxr-mahjong/tree/87a59b08f2e199198b21c0bf1d6786254922ad87)（`87a59b0`） | 推論コード、重み3版（v1.0〜v1.2、各約730万パラメータ） | MIT | CC BY-NC 4.0 | 設計の参考。重みは非営利に限る |
+| [PxR v1.1.0](https://github.com/ShintaroMinami/pxr-mahjong/releases)（`eb0e584`、2027-01-02公開） | [重みv1.3](https://github.com/ShintaroMinami/pxr-mahjong/releases/tag/models)（約730万パラメータ。RiichiLabの牌譜で学習し直した後、自己対戦。既定の重み） | MIT | **v1.3からMIT**。v1.0〜v1.2はCC BY-NC 4.0のまま | 設計の参考。重みの利用は未判断（8章） |
 | [Mikiri v2613](https://github.com/nanomena/mikiri/releases/tag/v2613)（`5437f90`） | 推論エンジン、Miaiの重み | MIT | Miai Model License 1.0 | v2612をM1の教師に使った。[Miaiの調査](miai.md)の10章に差分を記録 |
 | [Hydra](https://github.com/NikkeTryHard/hydra/tree/4030f6ade836dc32825cf502fd0a520c788786ef)（`4030f6a`） | 学習・探索・評価のコード | **表示なし** | **非公開**（READMEに明記） | 着想だけ |
 | [Akagi v3.9.1](https://github.com/shinkuan/Akagi/tree/v3.9.1)（`f765416`） | 対局支援アプリ、小さな内蔵モデル | Apache-2.0 | 同左（天鳳の牌譜の模倣学習） | 使わない（8章） |
@@ -144,7 +146,7 @@ lisjongの [`NonPlayerHiddenBelief`](https://github.com/lisbun/lisjong/blob/main
 | --- | --- | --- | --- |
 | 1 | Epsilonを照合に加える | Miaiと独立した系統の意見になる。全候補の価値の差が出るので、「僅差か、大きな損か」を示せる | 取得と実行の承認。本人用に限る |
 | 2 | Epsilonの「もしも」 | 河・ドラ・手牌・点数・本場などを変えて解析し直せる。「点差が違えば答えは変わるか」という類題の候補を探せる | 同上。変えた局面が実際に起こり得るかは別に確かめる |
-| 3 | 照合に使うAIの来歴の記録 | 重みの入手先、ハッシュ、ライセンスを残す。PxRは非営利に限られ、Mortalは第三者の重みごとに条件も系統も違う | 手元の記録の確認だけなら承認は不要 |
+| 3 | 照合に使うAIの来歴の記録 | 重みの入手先、ハッシュ、ライセンスを残す。PxRは版ごとに条件が違い（v1.2まで非営利、v1.3からMIT）、Mortalは第三者の重みごとに条件も系統も違う | 手元の記録の確認だけなら承認は不要 |
 | 4 | yamawakeで答え合わせ | 教材に載せる点数・待ち・合法手を、別の実装で確かめる | 取得と実行の承認 |
 | 5 | 人の打ち方の基準値 | suzumeの文書に、鳳凰卓で500半荘以上打った1,233人の副露・立直・押しの強さの中央値がある。自分の打ち方を比べる目安に使える | 数値の引用だけなら承認は不要。suzumeの尺度での値なので、計算方法を合わせてから比べる |
 
@@ -182,8 +184,8 @@ Epsilonの解析は、[子プロセスとして起動し標準入出力でやり
 | Hydra・Kanachan・nanikiru-genのコードの流用 | ライセンスの表示がない。公開されていても、写したり改変したりする許可とは読めない |
 | GPL・AGPLのコード（Epsilon、Mortal）の取り込み | lisjongはMIT。別のプロセスとして使うか、着想だけを使う |
 | Mortalの第三者の重みを教師にする | 学習データの権利とAGPLの及ぶ範囲が不明。#86のHOLDを維持する。suzumeも同じ扱い |
-| PxRの重みをlisjongの学習に使う | 非営利に限られ、lisjongのMITでの公開と両立するかを判断できない |
-| PxRの重みファイルを、そのまま読み込む | [読み込み方](https://github.com/ShintaroMinami/pxr-mahjong/blob/87a59b08f2e199198b21c0bf1d6786254922ad87/src/pxr_mahjong/play/player.py#L81)が、ファイルに仕込まれたコードを実行し得る設定になっている。lisjongの規則に反する。使うなら隔離した環境で、コードを実行しない形式に変換する |
+| PxRの重みをlisjongの学習に使う | v1.2までは非営利に限られ、lisjongのMITでの公開と両立するかを判断できない。v1.3からはMITで、この理由は当てはまらない。使うかどうかは未判断で、取得には事前承認が要る（[#86](https://github.com/lisbun/lisjong-project/issues/86)） |
+| PxRの重みファイルを、そのまま読み込む | [読み込み方](https://github.com/ShintaroMinami/pxr-mahjong/blob/87a59b08f2e199198b21c0bf1d6786254922ad87/src/pxr_mahjong/play/player.py#L81)が、ファイルに仕込まれたコードを実行し得る設定になっている。2027-01-02時点のmainでも同じ（`weights_only=False`）。lisjongの規則に反する。使うなら隔離した環境で、コードを実行しない形式に変換する |
 | 出所の違う複製（Mortal-S42の転載など） | 同じ名前の複製がある。使う場合は原本 [haor/Mortal-S42](https://huggingface.co/haor/Mortal-S42) の版とハッシュを固定する |
 | Akagi | 実際の対局を支援・自動操作するアプリ。内蔵モデルは強豪の代わりにならず、強いモデルは有料の外部送信になる |
 | 牌譜の配布物（[tenhou-to-mjai](https://github.com/NikkeTryHard/tenhou-to-mjai)のデータなど） | 鳳凰卓の牌譜を含む。取得は事前承認が要り、天鳳の牌譜を学習に使える根拠も確認していない |
